@@ -3,7 +3,6 @@
     --ink: #f3efe8;
     --muted: #aaa59b;
     --paper: #11110f;
-    --wine: #74352f;
     --gold: #c5a36d;
 }
 
@@ -217,13 +216,13 @@ a {
     background-size: cover;
 }
 
-.story-card--origins {
+.story-card--one {
     background-image:
         linear-gradient(90deg, rgb(19 17 15 / 94%), rgb(19 17 15 / 54%)),
         radial-gradient(ellipse at 85% 20%, #5b3325, transparent 52%);
 }
 
-.story-card--code {
+.story-card--two {
     background-image:
         linear-gradient(90deg, rgb(19 17 15 / 92%), rgb(19 17 15 / 46%)),
         radial-gradient(ellipse at 82% 24%, #463721, transparent 55%);
