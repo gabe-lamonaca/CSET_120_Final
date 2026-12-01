@@ -1,71 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#11110f">
-    <title>Website Template</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header class="site-header">
-        <nav class="navigation" aria-label="Main navigation">
-            <a class="wordmark" href="#home" aria-label="Your brand home">YOUR BRAND<span>.</span></a>
-            <div class="nav-links">
-                <a href="#section-one">Link One</a>
-                <a href="#section-two">Link Two</a>
-                <a href="#section-three">Link Three</a>
-                <a href="#contact">Contact</a>
-            </div>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#11110f">
+        <title>The Mafia</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <nav>
+            <h1 id="title">The Mafia</h1>
+            <ul>
+                <li class="navlink"><a href="index.html">Home</a></li>
+                <li class="navlink"><a href="reveiw.html">Reveiw</a></li>
+                <li class="navlink"><a href="menu.html">Menu</a></li>
+                <li class="navlink"><a href="customerLog.html">Login</a></li>
+            </ul>
         </nav>
-    </header>
 
-    <main>
-        <section class="hero" id="home" aria-labelledby="hero-title">
-            <div class="hero-content">
-                <p class="eyebrow">A short introduction goes here</p>
-                <h1 id="hero-title">Your Headline</h1>
-                <p class="hero-copy">Add a brief supporting message to introduce your page.</p>
-                <a class="hero-link" href="#section-one">Explore more <span aria-hidden="true">↓</span></a>
+        <header>
+            <div id="hero-banner">
+                <h1>The Mafia Restaurant</h1>
             </div>
-            <span class="hero-caption">Location · Year</span>
+        </header>
+        <section>
+            <article class="card">
+                <img src="" alt="">
+                <div class="card-text">
+                    <h2>Check out our Menu!</h2>
+                    <p></p>
+                    <a href="menu.html" class="buttonlink">Veiw Our Menu</a>
+                </div>
+                
+            </article>
+
+            <article class="card">
+                <div class="card-text">
+                    <h2>Leave a Reveiw!</h2>
+                    <p></p>
+                    <a href="review.html">Leave a Reveiw</a>
+                </div>
+                <img src="" alt="">
+            </article>
         </section>
-
-        <section class="stories" id="section-one" aria-labelledby="stories-title">
-            <div class="section-heading">
-                <p class="eyebrow">Section introduction</p>
-                <h2 id="stories-title">A heading for your content.</h2>
-            </div>
-            <div class="card-grid">
-                <article class="story-card story-card--one" id="section-two">
-                    <div class="card-topline"><span>01 / Category</span><span aria-hidden="true">✳</span></div>
-                    <div>
-                        <p class="card-kicker">Card subtitle</p>
-                        <h3>Your first<br>card title.</h3>
-                        <p class="card-copy">Add a short description of this item, feature, or section.</p>
-                        <a class="card-link" href="#section-three">Learn more <span aria-hidden="true">↗</span></a>
-                    </div>
-                </article>
-                <article class="story-card story-card--two" id="section-three">
-                    <div class="card-topline"><span>02 / Category</span><span aria-hidden="true">✳</span></div>
-                    <div>
-                        <p class="card-kicker">Card subtitle</p>
-                        <h3>Your second<br>card title.</h3>
-                        <p class="card-copy">Add a short description of this item, feature, or section.</p>
-                        <a class="card-link" href="#contact">Learn more <span aria-hidden="true">↗</span></a>
-                    </div>
-                </article>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer" id="contact">
-        <a class="footer-mark" href="#home">YOUR BRAND<span>.</span></a>
-        <p>Add a short footer message.</p>
-        <span>© 2026 Your Brand. All rights reserved.</span>
-    </footer>
-</body>
+        <footer>
+            <p>&copy;The Mafia 2026</p>
+        </footer>
+    </body>
 </html>
