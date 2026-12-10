@@ -1,0 +1,42 @@
+{
+    "categories": [
+        {
+            "name": "Appetizers",
+            "items": [
+                {
+                    "id": 1,
+                    "name": "Garlic Bread",
+                    "description": "Freshly baked bread with garlic butter.",
+                    "price": 7.99,
+                    "image": "images/garlicbread.jpg"
+                },
+                {
+                    "id": 2,
+                    "name": "Mozzarella Sticks",
+                    "description": "Golden fried mozzarella with marinara sauce.",
+                    "price": 9.99,
+                    "image": "images/mozzarella.jpg"
+                }
+            ]
+        },
+        {
+            "name": "Main Courses",
+            "items": [
+                {
+                    "id": 3,
+                    "name": "Chicken Alfredo",
+                    "description": "Grilled chicken with creamy Alfredo sauce.",
+                    "price": 18.99,
+                    "image": "images/alfredo.jpg"
+                },
+                {
+                    "id": 4,
+                    "name": "Spaghetti Bolognese",
+                    "description": "Traditional Italian meat sauce over spaghetti.",
+                    "price": 16.99,
+                    "image": "images/spaghetti.jpg"
+                }
+            ]
+        }
+    ]
+}

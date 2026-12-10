@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11110f">
+    <title>Manager | The Mafia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="manager.css">
+</head>
+<body>
+    <nav>
+        <h1 id="title">The Mafia</h1>
+        <ul>
+            <li class="navlink"><a href="index.html">Home</a></li>
+            <li class="navlink"><a href="reveiw.html">Review</a></li>
+            <li class="navlink"><a href="menu.html">Menu</a></li>
+            <li class="navlink"><a href="manager.html" aria-current="page">Manager</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div id="hero-banner">
+            <h1>Menu Manager</h1>
+            <p>Manage menu descriptions and prices for The Mafia.</p>
+        </div>
+    </header>
+
+    <main class="manager-main">
+        <section class="manager-toolbar" aria-label="Menu file controls">
+            <div>
+                <h2>Manage your menu</h2>
+                <p>Load your current menu JSON, make changes, then download the updated file.</p>
+            </div>
+            <div class="manager-actions">
+                <label class="file-picker">
+                    Load menu.json
+                    <input type="file" id="json-file" accept=".json,application/json">
+                </label>
+                <button type="button" id="reload-menu" class="secondary-button">Reload website menu</button>
+                <button type="button" id="download-json">Download updated JSON</button>
+            </div>
+            <p id="manager-status" class="manager-status" role="status">Loading menu.json…</p>
+        </section>
+
+        <div id="manager-menu" aria-live="polite"></div>
+    </main>
+
+    <footer>
+        <p>&copy; The Mafia 2026</p>
+    </footer>
+    <script src="temporary-menu.js"></script>
+    <script src="manager.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#11110f">
+        <title>The Mafia</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <nav>
+            <h1 id="title">The Mafia</h1>
+            <ul>
+                <li class="navlink"><a href="index.html">Home</a></li>
+                <li class="navlink"><a href="reveiw.html">Reveiw</a></li>
+                <li class="navlink"><a href="menu.html">Menu</a></li>
+                <li class="navlink"><a href="customerLog.html">Login</a></li>
+            </ul>
+        </nav>
+
+        <header>
+            <div id="hero-banner">
+                <h1>The Mafia Restaurant</h1>
+            </div>
+        </header>
+        <section>
+            <article class="card">
+                <h2>Give Your Feedback!</h2>
+                <form class="review-form"
+                      action="https://formsubmit.co/Jameshoustonsdesigns@gmail.com"
+                      method="POST">
+                    <input type="hidden" name="_subject" value="New review for The Mafia Restaurant">
+                    <input type="hidden" name="_template" value="table">
+
+                    <div class="form-group">
+                        <label for="customer-name">Your name</label>
+                        <input type="text" id="customer-name" name="name"
+                               placeholder="Enter your name" autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customer-email">Email address</label>
+                        <input type="email" id="customer-email" name="email"
+                               placeholder="you@example.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rating">Your rating</label>
+                        <select id="rating" name="rating" required>
+                            <option value="" disabled selected>Choose a rating</option>
+                            <option value="5 - Excellent">★★★★★ - Excellent</option>
+                            <option value="4 - Very good">★★★★ - Very good</option>
+                            <option value="3 - Good">★★★ - Good</option>
+                            <option value="2 - Fair">★★ - Fair</option>
+                            <option value="1 - Poor">★ - Poor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="review-message">Your feedback</label>
+                        <textarea id="review-message" name="message" rows="6"
+                                  placeholder="Tell us about your experience..."
+                                  required></textarea>
+                    </div>
+
+                    <button type="submit">Send Your Review</button>
+                </form>
+            </article>
+        </section>
+        <footer>
+            <p>&copy;The Mafia 2026</p>
+        </footer>
+    </body>
+</html>
