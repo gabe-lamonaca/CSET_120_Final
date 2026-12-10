@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet" href="style.css">
+<style>
+    body{font-family: "Amarante", serif; max-width: 600px; margin: 2rem auto;}
+    .menuItem {display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #ddd;}
+    form{display: flex; gap: 10px; margin-bottom: 20px;}
+    #menuDisplay{ border: 2px solid black; height: 200px;}
+</style>
+</head>
+<body>
+
+<h2>Manage Menu</h2>
+
+<form id="addItemForm">
+    <input type="text" id="itemName" placeholder="Dish name" required /> 
+    <input type="number" id="itemPrice" placeholder="Price" step="0.01" required />
+    <button type="submit" id="submit" onclick="addMenuItem()">Add Item</button>
+</form>
+
+<div id="menuDisplay"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

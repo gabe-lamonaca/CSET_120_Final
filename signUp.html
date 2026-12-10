@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Customer Signup</title>
     <link rel="Stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,32 +14,32 @@
 <section>
 
 <div class="loginBoxSignUp">
-    <form action="">
+    <form id="signUpForm">
     <h2 class="signupHeader">Join the Family</h2>
     <div class="inputBox">
         <span class="icon"><ion-icon name="person"></ion-icon></span>
-        <input type="name">
+        <input type="name" id="customerName">
         <label>First & Last Name:</label>
     </div>
     <div class="inputBox">
         <span class="icon"><ion-icon name="call"></ion-icon></span>
-        <input type="phone">
+        <input type="phone" id="customerPhone">
         <label>Phone Number:</label>
     </div>
     <div class="inputBox">
         <span class="icon"><ion-icon name="mail"></ion-icon></span>
-        <input type="email">
+        <input type="email" id="customerEmail">
         <label>Email:</label>
     </div>
     <div class="inputBox">
         <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
-        <input type="password">
+        <input type="password" id="customerPass">
         <label>Password:</label>
     </div>
     <div class="rememberForget">
         <label><input type="checkbox"> Remember me</label>
     </div>
-    <button>Create Account</button>
+    <button type="submit">Create Account</button>
 
     <div>
         <h3><a href="customerLog.html">Customer Login</a></h3>
@@ -58,7 +58,34 @@
 </div>
     <div class="emptyBorder">
 
-  </div>
+</div>
+
+<script>
+
+document.getElementById("signUpForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+const name = document.getElementById("customerName").value.trim()
+const phone = document.getElementById("customerPhone").value
+const email = document.getElementById("customerEmail").value.trim().toLowerCase();
+const password = document.getElementById("customerPass").value
+
+
+let customers = []
+
+if (customers.some(user => user.email === email)){
+    document.getElementById("signUpErr".textContent = "An account with that email already exists")
+    return;
+}
+
+customers.push({name: name, phone: phone, email: email, password: password});
+localStorage.setItem(customers)
+
+alert("Account has been created")
+window.location.href = "customerLog.html"
+});
+
+</script>
 
 
 <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
