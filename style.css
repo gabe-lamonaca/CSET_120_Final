@@ -196,3 +196,267 @@ h5{
     border-radius: 80px;
     position: fixed;
 }
+
+/* Manager dashboard styles - load AFTER style.css */
+
+.managerBox{
+    position: relative;
+    width: 900px;
+    max-width: 92vw;
+    height: 560px;
+    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, .5);
+    backdrop-filter: blur(15px);
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 30px;
+    color: white;
+}
+
+.managerHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid azure;
+}
+
+.managerHeader h3{
+    margin-top: 0;
+}
+
+.logoutLink a{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+}
+
+.managerContent{
+    display: flex;
+    gap: 30px;
+    flex: 1;
+    min-height: 0;
+}
+
+.panelTitle{
+    font-size: 20px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ---------- Add item panel ---------- */
+
+.addPanel{
+    width: 310px;
+    flex-shrink: 0;
+}
+
+.addPanel .inputBox{
+    width: 100%;
+    margin: 22px 0;
+}
+
+/* hide number spinners so the price box matches the others */
+/* .inputBox input[type=number]::-webkit-outer-spin-button,
+.inputBox input[type=number]::-webkit-inner-spin-button{
+    -webkit-appearance: none;
+    margin: 0;
+} */
+/* .inputBox input[type=number]{
+    -moz-appearance: textfield;
+} */
+
+.selectBox{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 2px solid azure;
+    padding: 0 5px 6px;
+    margin-bottom: 10px;
+}
+
+.selectBox label{
+    font-size: 16px;
+}
+
+.selectBox select{
+    flex: 1;
+    height: 36px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-family: "Amarante", serif;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.selectBox select option{
+    color: black;
+}
+
+.inputBox textarea{
+    width: 100%;
+    height: 60px;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    color: white;
+    font-family: "Amarante", serif;
+    font-size: 15px;
+    padding: 22px 5px 4px;
+}
+
+.textBox label{
+    top: 22px;
+}
+
+.inputBox textarea:focus~label,
+.inputBox textarea:not(:placeholder-shown)~label{
+    top: 6px;
+    font-size: 13px;
+}
+
+.formMsg{
+    min-height: 18px;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* menu box */
+.menuPanel{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.menuPanelHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.itemCount{
+    font-size: 14px;
+    opacity: .8;
+}
+
+.menuList{
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.menuList::-webkit-scrollbar{
+    width: 6px;
+}
+.menuList::-webkit-scrollbar-thumb{
+    background: rgba(255, 255, 255, .5);
+    border-radius: 10px;
+}
+
+.categoryTitle{
+    font-size: 20px;
+    font-weight: 400;
+    margin: 14px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, .3);
+}
+
+.menuItem{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 12px;
+    transition: background 0.3s ease;
+}
+
+.menuItem:hover{
+    background: rgba(255, 255, 255, .08);
+}
+
+.itemInfo{
+    flex: 1;
+    min-width: 0;
+}
+
+.itemName{
+    font-size: 17px;
+}
+
+.itemDesc{
+    font-size: 13px;
+    opacity: .75;
+    margin-top: 2px;
+}
+
+.itemPrice{
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+/* override the global button style for the small delete buttons */
+.deleteBtn{
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .5);
+    color: white;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.deleteBtn:hover{
+    background: #8b1a1a;
+    transform: scale(1.1);
+}
+
+.emptyMsg{
+    text-align: center;
+    opacity: .8;
+    margin-top: 40px;
+}
+
+#errorMsg{
+    text-align: center;
+    color: white;
+}
+
+/* ---------- Small screens ----------
+
+@media (max-width: 760px){
+    .managerBox{
+        height: auto;
+        max-height: 90vh;
+        padding: 20px 16px;
+    }
+    .managerContent{
+        flex-direction: column;
+        overflow-y: auto;
+    }
+    .addPanel{
+        width: 100%;
+    }
+    .menuList{
+        overflow-y: visible;
+    }
+} */
