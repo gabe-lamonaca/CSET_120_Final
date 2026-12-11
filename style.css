@@ -41,7 +41,7 @@ section{
 .loginBoxSignUp{
     position: relative;
     width: 400px;
-    height: 550px;
+    height: 570px;
     background-color: #131957 / 50%;
     border-radius: 20px;
     display: flex;
@@ -49,6 +49,12 @@ section{
     border: 2px solid rgba(255, 255, 255, .5);
     backdrop-filter: blur(15px);
     z-index: 4;
+}
+
+#loginMessage{
+    color: white;
+    text-align: center;
+    margin-top: 10px;
 }
 
 .signupHeader{
@@ -148,6 +154,11 @@ button:hover{
     transform: scale(1.05);
 }
 
+#signUpMessage{
+    color: white;
+    text-align: center;
+}
+
 .register{
     font-size: 12;
     color: white;
@@ -221,6 +232,34 @@ h5{
     padding-bottom: 12px;
     margin-bottom: 15px;
     border-bottom: 2px solid azure;
+}
+
+.favoriteBox{
+    position: relative;
+    width: 900px;
+    max-width: 92vw;
+    height: 560px;
+    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, .5);
+    backdrop-filter: blur(15px);
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 30px;
+    color: white;
+}
+
+.favoriteHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid azure;
+}
+
+.favoriteHeader h3{
+    margin-top: 0;
 }
 
 .managerHeader h3{
@@ -365,6 +404,39 @@ h5{
     border-radius: 10px;
 }
 
+.favoritePanel{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.favoritePanelHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.itemCount{
+    font-size: 14px;
+    opacity: .8;
+}
+
+.favoriteList{
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.favoriteList::-webkit-scrollbar{
+    width: 6px;
+}
+.favoriteList::-webkit-scrollbar-thumb{
+    background: rgba(255, 255, 255, .5);
+    border-radius: 10px;
+}
+
 .categoryTitle{
     font-size: 20px;
     font-weight: 400;
@@ -426,6 +498,27 @@ h5{
 }
 
 .deleteBtn:hover{
+    background: #8b1a1a;
+    transform: scale(1.1);
+}
+
+.favoriteBtn{
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .5);
+    color: white;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.favoriteBtn:hover{
     background: #8b1a1a;
     transform: scale(1.1);
 }

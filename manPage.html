@@ -8,6 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet">
+    <style>
+
+    </style>
 </head>
 <body>
 <section>
@@ -64,6 +67,19 @@
     </div>
 </div>
 
+<div class="favoriteBox">
+    <div class="favoriteHeader">
+        <h2>Favorites</h2>
+    </div>
+        <div class="favoritePanel">
+            <div class="favoritePanelHeader">
+                <h4 class="panelTitle"><ion-icon name="book-outline"></ion-icon> Manager Favorites</h4>
+                <span class="itemCount" id="itemCount"></span>
+            </div>
+            <div class="favoriteList" id="favoriteList"></div>
+        </div>
+</div>
+
 </section>
 
 <div class="backgroundBox">
@@ -93,7 +109,7 @@
 
     function loadMenu() {
         try {
-            const saved = localStorage.getItem(setMenu);
+            const saved = localStorage.getItem(restaurantMenu);
             if (saved) return JSON.parse(saved);
         } catch (e) {}
         return setMenu.slice();
@@ -107,6 +123,7 @@
 
     let menu = loadMenu();
 
+    const favList = document.getElementById("favoriteList")
     const menuList = document.getElementById("menuList");
     const itemCount = document.getElementById("itemCount");
     const form = document.getElementById("addForm");
@@ -172,9 +189,17 @@
                 del.innerHTML = '<ion-icon name="trash-outline"></ion-icon>';
                 del.addEventListener("click", () => deleteItem(item.id, item.name));
 
+                const favorite = document.createElement("button");
+                favorite.className = "favoriteBtn";
+                favorite.type = "button";
+                favorite.title = "Favorite " + item.name;
+                favorite.innerHTML = '<ion-icon name="star-outline"></ion-icon>';
+                
+
                 row.appendChild(info);
                 row.appendChild(price);
                 row.appendChild(del);
+                row.appendChild(favorite);
                 menuList.appendChild(row);
             });
         });
@@ -193,6 +218,14 @@
         renderMenu();
         // showMessage('"' + name + '" removed.');
     }
+
+// const favButton = document.getElementsByClassName("favoriteBtn");
+// const rowFav = document.getElementsByClassName("row")
+// const favs = document.getElementById("favoriteList")
+
+// favButton.addEventListener('click', () =>{
+//     favs.appendChild(rowFav)
+// })
 
     form.addEventListener("submit", e => {
         e.preventDefault();

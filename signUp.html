@@ -40,7 +40,7 @@
         <label><input type="checkbox"> Remember me</label>
     </div>
     <button type="submit">Create Account</button>
-
+    <p id="signUpMessage"></p>
     <div>
         <h3><a href="customerLog.html">Customer Login</a></h3>
     </div>
@@ -62,28 +62,51 @@
 
 <script>
 
-document.getElementById("signUpForm").addEventListener("submit", function(e){
-e.preventDefault();
+const signUpForm = document.getElementById("signUpForm");
+const signUpMessage = document.getElementById("signUpMessage")
 
-const name = document.getElementById("customerName").value.trim()
-const phone = document.getElementById("customerPhone").value
+function signUp(event){
+event.preventDefault();
+
 const email = document.getElementById("customerEmail").value.trim().toLowerCase();
-const password = document.getElementById("customerPass").value
+const password = document.getElementById("customerPass").value;
+const phone = document.getElementById("customerPhone").value;
+const name = document.getElementById("customerName").value;
 
-
-let customers = []
-
-if (customers.some(user => user.email === email)){
-    document.getElementById("signUpErr".textContent = "An account with that email already exists")
+if (!name || !email || !password || !phone){
+    signUpMessage.textContent = "Please fill out all fields.";
     return;
 }
+const users = JSON.parse(localStorage.getItem("restaurantUsers")) || [];
+const userExists = users.some(
+    (user) => user.email === email || user.name === name
+);
 
-customers.push({name: name, phone: phone, email: email, password: password});
-localStorage.setItem(customers)
+if (userExists){
+    signUpMessage.textContent = "An account with that email or name has already been made";
+    return;
+}
+const newUser = {
+    name,
+    email,
+    password,
+    phone
+};
 
-alert("Account has been created")
-window.location.href = "customerLog.html"
-});
+users.push(newUser);
+localStorage.setItem("restaurantUsers", JSON.stringify(users));
+
+signUpMessage.textContent = "Account has been created. Welcome to the family"
+signUpForm.reset();
+
+    setTimeout(()=>{
+        window.location.href = "customerLog.html";
+
+    }, 1000);
+}
+
+signUpForm.addEventListener("submit", signUp);
+
 
 </script>
 
