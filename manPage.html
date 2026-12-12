@@ -9,7 +9,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet">
     <style>
+        section {
+            flex-direction: column;   
+            height: auto;             
+            min-height: 100vh;
+            gap: 30px;                
+            padding: 40px 0;          
+        }
 
+        .backgroundBox {
+            top: 50vh;                
+            transform: translateY(-50%);
+        }
     </style>
 </head>
 <body>
@@ -18,7 +29,7 @@
 <div class="managerBox">
     <div class="managerHeader">
         <h2>Manager Dashboard</h2>
-        <h3 class="logoutLink"><a href="customerLog.html"><ion-icon name="log-out-outline"></ion-icon> Log Out</a></h3>
+        <h3 class="logoutLink"><a href="manLog.html"><ion-icon name="log-out-outline"></ion-icon> Log Out</a></h3>
     </div>
 
     <div class="managerContent">
@@ -74,7 +85,7 @@
         <div class="favoritePanel">
             <div class="favoritePanelHeader">
                 <h4 class="panelTitle"><ion-icon name="book-outline"></ion-icon> Manager Favorites</h4>
-                <span class="itemCount" id="itemCount"></span>
+                <span class="favCount" id="favCount"></span>
             </div>
             <div class="favoriteList" id="favoriteList"></div>
         </div>
@@ -133,7 +144,76 @@
         return "$" + Number(price).toFixed(2);
     }
 
+        const favCount = document.getElementById("favCount");
+
+    // Add or remove an item from favorites
+    function toggleFavorite(id) {
+        const item = menu.find(i => i.id === id);
+        if (!item) return;
+        item.favorite = !item.favorite;
+        saveMenu();
+        renderMenu();
+    }
+    function createRow(item) {
+        const row = document.createElement("div");
+        row.className = "menuItem";
+
+        const info = document.createElement("div");
+        info.className = "itemInfo";
+
+        const name = document.createElement("p");
+        name.className = "itemName";
+        name.textContent = item.name;
+        info.appendChild(name);
+
+        if (item.description) {
+            const desc = document.createElement("p");
+            desc.className = "itemDesc";
+            desc.textContent = item.description;
+            info.appendChild(desc);
+        }
+
+        const price = document.createElement("span");
+        price.className = "itemPrice";
+        price.textContent = formatPrice(item.price);
+
+        const del = document.createElement("button");
+        del.className = "deleteBtn";
+        del.type = "button";
+        del.innerHTML = '<ion-icon name="trash-outline"></ion-icon>';
+        del.addEventListener("click", () => deleteItem(item.id, item.name));
+
+        const favorite = document.createElement("button");
+        favorite.className = "favoriteBtn";
+        favorite.type = "button";
+        favorite.innerHTML = item.favorite
+            ? '<ion-icon name="star"></ion-icon>'
+            : '<ion-icon name="star-outline"></ion-icon>';
+        favorite.addEventListener("click", () => toggleFavorite(item.id));
+
+        row.append(info, price, del, favorite);
+        return row;
+    }
+
+    function renderFavorites() {
+        favList.innerHTML = "";
+        const favorites = menu.filter(i => i.favorite);
+        favCount.textContent = favorites.length + (favorites.length === 1 ? " item" : " items");
+
+        if (favorites.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "emptyMsg";
+            empty.textContent = "No favorites yet. Click a star to add one!";
+            favList.appendChild(empty);
+            return;
+        }
+
+        favorites.forEach(item => favList.appendChild(createRow(item)));
+    }
+
     function renderMenu() {
+        renderFavorites();
+
         menuList.innerHTML = "";
         itemCount.textContent = menu.length + (menu.length === 1 ? " item" : " items");
 
@@ -146,9 +226,7 @@
         }
 
         // Show categories in a fixed order, then any others
-        const categories = catOrder.concat(
-            [new Set(menu.map(i => i.category))].filter(c => !catOrder.includes(c))
-        );
+        const categories = [...new Set(catOrder.concat(menu.map(i => i.category)))];
 
         categories.forEach(category => {
             const items = menu.filter(i => i.category === category);
@@ -159,73 +237,16 @@
             title.textContent = category;
             menuList.appendChild(title);
 
-            items.forEach(item => {
-                const row = document.createElement("div");
-                row.className = "menuItem";
-
-                const info = document.createElement("div");
-                info.className = "itemInfo";
-
-                const name = document.createElement("p");
-                name.className = "itemName";
-                name.textContent = item.name;
-                info.appendChild(name);
-
-                if (item.description) {
-                    const desc = document.createElement("p");
-                    desc.className = "itemDesc";
-                    desc.textContent = item.description;
-                    info.appendChild(desc);
-                }
-
-                const price = document.createElement("span");
-                price.className = "itemPrice";
-                price.textContent = formatPrice(item.price);
-
-                const del = document.createElement("button");
-                del.className = "deleteBtn";
-                del.type = "button";
-                del.title = "Delete " + item.name;
-                del.innerHTML = '<ion-icon name="trash-outline"></ion-icon>';
-                del.addEventListener("click", () => deleteItem(item.id, item.name));
-
-                const favorite = document.createElement("button");
-                favorite.className = "favoriteBtn";
-                favorite.type = "button";
-                favorite.title = "Favorite " + item.name;
-                favorite.innerHTML = '<ion-icon name="star-outline"></ion-icon>';
-                
-
-                row.appendChild(info);
-                row.appendChild(price);
-                row.appendChild(del);
-                row.appendChild(favorite);
-                menuList.appendChild(row);
-            });
+            items.forEach(item => menuList.appendChild(createRow(item)));
         });
     }
-
-    // function showMessage(text) {
-    //     formMsg.textContent = text;
-    //     clearTimeout(showMessage.timer);
-    //     showMessage.timer = setTimeout(() => formMsg.textContent = "", 2500);
-    // }
 
     function deleteItem(id, name) {
         if (!confirm('Remove "' + name + '" from the menu?')) return;
         menu = menu.filter(i => i.id !== id);
         saveMenu();
         renderMenu();
-        // showMessage('"' + name + '" removed.');
     }
-
-// const favButton = document.getElementsByClassName("favoriteBtn");
-// const rowFav = document.getElementsByClassName("row")
-// const favs = document.getElementById("favoriteList")
-
-// favButton.addEventListener('click', () =>{
-//     favs.appendChild(rowFav)
-// })
 
     form.addEventListener("submit", e => {
         e.preventDefault();
@@ -251,7 +272,6 @@
         saveMenu();
         renderMenu();
         form.reset();
-        // showMessage('"' + name + '" added to ' + category + '.');
     });
 
     renderMenu();
