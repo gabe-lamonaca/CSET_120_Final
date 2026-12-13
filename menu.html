@@ -79,13 +79,42 @@ const restaurantMenu = "mafiaMenu";
 
     // Starter menu used the first time the page is opened
     const setMenu = [
+        // Starters
         { id: "d1", name: "Garlic Bread", category: "Starters", price: 6.50, description: "Toasted ciabatta with garlic butter and parsley" },
         { id: "d2", name: "Fried Calamari", category: "Starters", price: 11.00, description: "Served with marinara and lemon" },
+        { id: "d7", name: "Bruschetta", category: "Starters", price: 8.50, description: "Grilled bread, vine tomatoes, basil, olive oil" },
+        { id: "d8", name: "Arancini", category: "Starters", price: 9.50, description: "Crispy risotto balls stuffed with mozzarella" },
+        { id: "d9", name: "Caprese Salad", category: "Starters", price: 10.50, description: "Fresh mozzarella, tomato, basil, balsamic glaze" },
+
+        // Mains
         { id: "d3", name: "Spaghetti & Meatballs", category: "Mains", price: 18.00, description: "Nonna's recipe, slow-cooked sugo" },
         { id: "d4", name: "Chicken Parmigiana", category: "Mains", price: 21.00, description: "Breaded cutlet, mozzarella, side of linguine" },
+        { id: "d10", name: "Lasagna al Forno", category: "Mains", price: 19.50, description: "Layered pasta, beef ragù, béchamel, parmesan" },
+        { id: "d11", name: "Fettuccine Alfredo", category: "Mains", price: 17.00, description: "Creamy parmesan butter sauce" },
+        { id: "d12", name: "Margherita Pizza", category: "Mains", price: 15.00, description: "San Marzano tomatoes, fresh mozzarella, basil" },
+        { id: "d13", name: "Mushroom Risotto", category: "Mains", price: 19.00, description: "Arborio rice, porcini, truffle oil" },
+        { id: "d14", name: "Veal Marsala", category: "Mains", price: 26.00, description: "Pan-seared veal in Marsala wine and mushroom sauce" },
+
+        // Desserts
         { id: "d5", name: "Cannoli", category: "Desserts", price: 7.00, description: "Sweet ricotta, pistachio, chocolate chips" },
-        { id: "d6", name: "Espresso", category: "Drinks", price: 3.50, description: "" }
+        { id: "d15", name: "Tiramisu", category: "Desserts", price: 8.50, description: "Espresso-soaked ladyfingers, mascarpone, cocoa" },
+        { id: "d16", name: "Panna Cotta", category: "Desserts", price: 7.50, description: "Vanilla cream with berry compote" },
+        { id: "d17", name: "Gelato", category: "Desserts", price: 6.00, description: "Three scoops: vanilla, chocolate, pistachio" },
+
+        // Drinks
+        { id: "d6", name: "Espresso", category: "Drinks", price: 3.50, description: "" },
+        { id: "d18", name: "Cappuccino", category: "Drinks", price: 4.50, description: "Espresso with steamed milk and foam" },
+        { id: "d19", name: "Italian Soda", category: "Drinks", price: 4.00, description: "Sparkling water with your choice of fruit syrup" },
+        { id: "d20", name: "Limonata", category: "Drinks", price: 4.50, description: "Sparkling Sicilian-style lemonade" }
     ];
+
+const MENU_KEY = "menu";     // use the same key name your code already uses
+const MENU_VERSION = "2";    // change this whenever you edit setMenu
+
+if (localStorage.getItem("menuVersion") !== MENU_VERSION) {
+    localStorage.setItem(MENU_KEY, JSON.stringify(setMenu));
+    localStorage.setItem("menuVersion", MENU_VERSION);
+}
 
     function loadMenu() {
         try {
@@ -286,6 +315,7 @@ document.querySelector(".logoutLink a").addEventListener("click", () => {
     });
 
     renderMenu();
+    renderFavorites();
 </script>
 
 <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
