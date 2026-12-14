@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#11110f">
+        <title>Reviews | The Mafia</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <nav class="site-nav" aria-label="Main navigation">
+    <a class="nav-brand" href="index.html">The Mafia</a>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu &amp; Order</a></li>
+        <li><a href="reveiw.html" aria-current="page">Reviews</a></li>
+        <li><a href="customerLog.html">Login</a></li>
+    </ul>
+</nav>
+
+        <header>
+            <div id="hero-banner">
+                <h1>The Mafia Restaurant</h1>
+            </div>
+        </header>
+        <section>
+            <article class="card">
+                <h2>Give Your Feedback!</h2>
+                <form class="review-form"
+                      action="https://formsubmit.co/Jameshoustonsdesigns@gmail.com"
+                      method="POST">
+                    <input type="hidden" name="_subject" value="New review for The Mafia Restaurant">
+                    <input type="hidden" name="_template" value="table">
+
+                    <div class="form-group">
+                        <label for="customer-name">Your name</label>
+                        <input type="text" id="customer-name" name="name"
+                               placeholder="Enter your name" autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customer-email">Email address</label>
+                        <input type="email" id="customer-email" name="email"
+                               placeholder="you@example.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rating">Your rating</label>
+                        <select id="rating" name="rating" required>
+                            <option value="" disabled selected>Choose a rating</option>
+                            <option value="5 - Excellent">★★★★★ - Excellent</option>
+                            <option value="4 - Very good">★★★★ - Very good</option>
+                            <option value="3 - Good">★★★ - Good</option>
+                            <option value="2 - Fair">★★ - Fair</option>
+                            <option value="1 - Poor">★ - Poor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="review-message">Your feedback</label>
+                        <textarea id="review-message" name="message" rows="6"
+                                  placeholder="Tell us about your experience..."
+                                  required></textarea>
+                    </div>
+
+                    <button type="submit">Send Your Review</button>
+                </form>
+            </article>
+        </section>
+        
+    
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <h2>The Mafia</h2>
+            <p>Good food. Good company. A little family tradition.</p>
+        </div>
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu &amp; Order</a>
+            <a href="reveiw.html">Reviews</a>
+            <a href="customerLog.html">Customer Login</a>
+        </div>
+        <div class="footer-contact">
+            <h3>Contact the Store</h3>
+            <p><strong>Address:</strong> 123 Mulberry Street, New York, NY 10013</p>
+            <p><strong>Phone:</strong> <a href="tel:+12125550147">(212) 555-0147</a></p>
+            <p><strong>Email:</strong> <a href="mailto:mafia@example.com">mafia@example.com</a></p>
+            <p><strong>Hours:</strong> Daily, 11:00 AM – 10:00 PM</p>
+        </div>
+    </div>
+</footer>
+
+
+<script>
+(() => {
+    const key = "mafiaCurrentCustomer";
+    const list = document.querySelector(".site-nav ul");
+    if (!list) return;
+    let customer = null;
+    try { customer = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) {}
+    if (!customer) return;
+    const login = list.querySelector('a[href="customerLog.html"]');
+    if (!login) return;
+    const item = document.createElement("li");
+    item.className = "customer-greeting";
+    item.textContent = "Welcome, " + (customer.name || "Customer");
+    list.insertBefore(item, login.closest("li"));
+    login.textContent = "Sign Out";
+    login.href = "#";
+    login.addEventListener("click", event => {
+        event.preventDefault();
+        localStorage.removeItem(key);
+        window.location.href = "index.html";
+    });
+})();
+</script>
+</body>
+</html>

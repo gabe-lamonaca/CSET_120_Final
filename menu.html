@@ -1,31 +1,776 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu</title>
+    <meta name="theme-color" content="#4A4A4B">
+    <title>Menu & Order | The Mafia</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet" href="style.css">
-<style>
-    body{font-family: "Amarante", serif; max-width: 600px; margin: 2rem auto;}
-    .menuItem {display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #ddd;}
-    form{display: flex; gap: 10px; margin-bottom: 20px;}
-    #menuDisplay{ border: 2px solid black; height: 200px;}
-</style>
+    <link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .order-page {
+            width: min(calc(100% - 2rem), 1100px);
+            margin: 0 auto 3rem;
+        }
+
+        .order-heading {
+            text-align: center;
+            margin: 0 0 1.5rem;
+        }
+
+        .order-heading h2 {
+            color: #fff;
+            font-size: clamp(2rem, 5vw, 3rem);
+        }
+
+        .order-heading p {
+            color: #e0e0e0;
+        }
+
+        .order-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 330px;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .menu-area,
+        .cart-panel {
+            background: #353538;
+            border: 1px solid rgba(255, 255, 255, .3);
+            border-radius: 14px;
+            padding: 1.25rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+        }
+
+        .category-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .category-filters button {
+            width: auto;
+            min-height: 38px;
+            margin: 0;
+            padding: .45rem .9rem;
+            border-radius: 20px;
+            font-size: .95rem;
+        }
+
+        .category-filters button.active {
+            background: #303033;
+            color: #fff;
+        }
+
+        .dish-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .dish-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 190px;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 11px;
+            background: #414145;
+        }
+
+        .dish-card h3 {
+            margin: 0 0 .45rem;
+            font-size: 1.25rem;
+        }
+
+        .dish-card p {
+            flex: 1;
+            color: #e0e0e0;
+            font-size: .93rem;
+            margin-bottom: .8rem;
+        }
+
+        .dish-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem;
+        }
+
+        .dish-price {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .add-to-cart {
+            width: auto;
+            min-height: 38px;
+            margin: 0;
+            padding: .45rem .8rem;
+            font-size: .9rem;
+        }
+
+        .cart-panel {
+            position: sticky;
+            top: 1rem;
+        }
+
+        .cart-panel h2 {
+            text-align: left;
+            font-size: 1.6rem;
+            margin-bottom: .8rem;
+        }
+
+        .cart-empty {
+            color: #ddd;
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        .cart-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: .3rem .6rem;
+            padding: .75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .2);
+        }
+
+        .cart-row-name {
+            font-weight: bold;
+        }
+
+        .cart-row-sub {
+            color: #ddd;
+            font-size: .9rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: .45rem;
+            grid-column: 1 / -1;
+        }
+
+        .quantity-controls button {
+            width: 30px;
+            min-height: 30px;
+            height: 30px;
+            margin: 0;
+            padding: 0;
+            border-radius: 50%;
+            font-size: 1rem;
+        }
+
+        .remove-line {
+            width: auto !important;
+            min-height: 30px !important;
+            height: 30px !important;
+            margin-left: auto !important;
+            padding: 0 .6rem !important;
+            border-radius: 5px !important;
+            font-size: .8rem !important;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 1rem 0;
+        }
+
+        .checkout-form {
+            display: grid;
+            gap: .65rem;
+        }
+
+        .checkout-form label {
+            font-size: .92rem;
+        }
+
+        .checkout-form input,
+        .checkout-form textarea,
+        .checkout-form select {
+            width: 100%;
+            min-height: 42px;
+            padding: .55rem .7rem;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            background: #fff;
+            color: #222;
+        }
+
+        .checkout-form textarea {
+            min-height: 70px;
+            resize: vertical;
+        }
+
+        .checkout-form button {
+            margin-top: .35rem;
+        }
+
+        .order-message {
+            min-height: 1.4rem;
+            margin: .5rem 0 0;
+            color: #fff;
+            font-size: .9rem;
+        }
+
+        .empty-menu {
+            text-align: center;
+            padding: 2rem;
+            color: #eee;
+        }
+
+        /* The shared stylesheet gives direct-child sections a display value, so explicitly honor the hidden attribute here. */
+        #orderConfirmation[hidden] {
+            display: none !important;
+        }
+
+        .order-confirmation {
+            width: min(calc(100% - 2rem), 760px);
+            margin: 2.5rem auto;
+        }
+
+        .confirmation-card {
+            background: #353538;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, .28);
+            border-radius: 16px;
+            padding: clamp(1.25rem, 4vw, 2.25rem);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, .25);
+        }
+
+        .confirmation-heading {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .confirmation-heading .checkmark {
+            display: inline-grid;
+            place-items: center;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #d8b46a;
+            color: #242426;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .confirmation-heading h2 {
+            color: #fff;
+            font-size: clamp(2rem, 5vw, 2.7rem);
+            margin: .8rem 0 .35rem;
+        }
+
+        .confirmation-heading p {
+            color: #eee;
+        }
+
+        .receipt-paper {
+            background: #fff;
+            color: #222;
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+        }
+
+        .receipt-paper h3 {
+            text-align: center;
+            color: #222;
+            font-size: 1.7rem;
+            margin: 0 0 .25rem;
+        }
+
+        .receipt-subtitle {
+            text-align: center;
+            color: #555;
+            margin: 0 0 1rem;
+        }
+
+        .receipt-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .5rem 1rem;
+            padding: .8rem 0;
+            border-top: 1px dashed #aaa;
+            border-bottom: 1px dashed #aaa;
+            font-size: .93rem;
+        }
+
+        .receipt-items {
+            width: 100%;
+            border-collapse: collapse;
+            margin: .8rem 0;
+        }
+
+        .receipt-items th,
+        .receipt-items td {
+            padding: .55rem .25rem;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .receipt-items th:last-child,
+        .receipt-items td:last-child {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .receipt-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.15rem;
+            font-weight: bold;
+            padding: .8rem 0;
+            border-top: 2px solid #333;
+        }
+
+        .receipt-ready {
+            background: #f4eddf;
+            color: #302719;
+            text-align: center;
+            padding: .9rem;
+            border-radius: 7px;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+
+        .receipt-notes {
+            color: #444;
+            font-size: .9rem;
+            margin-top: .8rem;
+        }
+
+        .confirmation-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: .8rem;
+        }
+
+        .confirmation-actions button {
+            width: auto;
+            min-width: 190px;
+            margin: 0;
+        }
+
+        .confirmation-actions .secondary-action {
+            background: #555;
+        }
+
+        @media print {
+            @page {
+                margin: 14mm;
+            }
+
+            body {
+                background: #fff !important;
+                color: #222 !important;
+            }
+
+            body * {
+                visibility: hidden !important;
+            }
+
+            #orderConfirmation,
+            #orderConfirmation * {
+                visibility: visible !important;
+            }
+
+            #orderConfirmation {
+                display: block !important;
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            #orderConfirmation .confirmation-card {
+                border: 0;
+                box-shadow: none;
+                padding: 0;
+                background: #fff;
+                color: #222;
+            }
+
+            #orderConfirmation .confirmation-heading {
+                display: none;
+            }
+
+            #orderConfirmation .receipt-paper {
+                margin: 0;
+                padding: 0;
+            }
+
+            #orderConfirmation .confirmation-actions {
+                display: none !important;
+            }
+
+            #orderConfirmation .receipt-ready {
+                break-inside: avoid;
+            }
+        }
+
+        @media(max-width:800px) {
+            .order-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-panel {
+                position: static;
+            }
+        }
+    </style>
 </head>
+
 <body>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-brand" href="index.html">The Mafia</a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html" aria-current="page">Menu &amp; Order</a></li>
+            <li><a href="reveiw.html">Reviews</a></li>
+            <li><a href="customerLog.html">Login</a></li>
+        </ul>
+    </nav>
 
-<h2>Manage Menu</h2>
+    <main class="order-page">
+        <header class="order-heading">
+            <h2>Our Menu</h2>
+            <p>Choose your favorites and add them to your order.</p>
+        </header>
 
-<form id="addItemForm">
-    <input type="text" id="itemName" placeholder="Dish name" required /> 
-    <input type="number" id="itemPrice" placeholder="Price" step="0.01" required />
-    <button type="submit" id="submit" onclick="addMenuItem()">Add Item</button>
-</form>
+        <div class="order-layout">
+            <section class="menu-area" aria-label="Restaurant menu">
+                <div class="category-filters" id="categoryFilters"></div>
+                <div class="dish-grid" id="dishGrid" aria-live="polite"></div>
+            </section>
 
-<div id="menuDisplay"></div>
+            <aside class="cart-panel" aria-label="Your order">
+                <h2>Your Order <span id="cartCount">(0)</span></h2>
+                <div id="cartItems">
+                    <p class="cart-empty">Your cart is empty.</p>
+                </div>
+                <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+                <form class="checkout-form" id="checkoutForm">
+                    <label for="customerName">Name</label>
+                    <input id="customerName" name="customerName" type="text" autocomplete="name" required>
+                    <label for="customerEmail">Email</label>
+                    <input id="customerEmail" name="customerEmail" type="email" autocomplete="email" required>
+                    <label for="orderType">Order type</label>
+                    <select id="orderType" name="orderType">
+                        <option value="Pickup">Pickup</option>
+                        <option value="Dine-in">Dine-in</option>
+                    </select>
+                    <label for="orderNotes">Special instructions (optional)</label>
+                    <textarea id="orderNotes" name="orderNotes" placeholder="Allergies, preferences, etc."></textarea>
+                    <button type="submit" id="placeOrderButton">Place Order</button>
+                    <p class="order-message" id="orderMessage" role="status"></p>
+                </form>
+            </aside>
+        </div>
+    </main>
 
-<script src="script.js"></script>
+    <section id="orderConfirmation" class="order-confirmation" hidden aria-live="polite"
+        aria-labelledby="confirmationTitle">
+        <div class="confirmation-card">
+            <div class="confirmation-heading">
+                <span class="checkmark" aria-hidden="true">✓</span>
+                <h2 id="confirmationTitle">Order Confirmed!</h2>
+                <p>Your order has been received. Your receipt is ready below.</p>
+            </div>
+            <div id="receiptContent" class="receipt-paper"></div>
+            <div class="confirmation-actions">
+                <button type="button" id="downloadReceiptButton">Download / Print PDF Receipt</button>
+                <button type="button" class="secondary-action" id="continueShoppingButton">Continue Shopping</button>
+            </div>
+            <p style="text-align:center;color:#eee;font-size:.9rem;margin:1rem 0 0;">To save your receipt as a PDF,
+                choose <strong>Save as PDF</strong> in your browser's print window.</p>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <h2>The Mafia</h2>
+                <p>Good food. Good company. A little family tradition.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="menu.html" aria-current="page">Menu &amp; Order</a>
+                <a href="reveiw.html">Reviews</a>
+                <a href="customerLog.html">Customer Login</a>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact the Store</h3>
+                <p><strong>Address:</strong> 123 Mulberry Street, New York, NY 10013</p>
+                <p><strong>Phone:</strong> <a href="tel:+12125550147">(212) 555-0147</a></p>
+                <p><strong>Email:</strong> <a href="mailto:mafia@example.com">mafia@example.com</a></p>
+                <p><strong>Hours:</strong> Daily, 11:00 AM – 10:00 PM</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        (() => {
+            const MENU_KEY = "mafiaMenu";
+            const ORDERS_KEY = "mafiaOrders";
+            const DEFAULT_MENU = [
+                { id: "d1", name: "Garlic Bread", category: "Starters", price: 6.50, description: "Toasted ciabatta with garlic butter, parsley, and parmesan." },
+                { id: "d2", name: "Fried Calamari", category: "Starters", price: 11.00, description: "Crispy calamari with lemon and house marinara." },
+                { id: "d3", name: "Bruschetta", category: "Starters", price: 8.00, description: "Grilled bread topped with tomato, basil, garlic, and olive oil." },
+                { id: "d4", name: "Mozzarella Sticks", category: "Starters", price: 9.00, description: "Golden-fried mozzarella with seasoned marinara." },
+                { id: "d5", name: "Stuffed Mushrooms", category: "Starters", price: 10.00, description: "Mushroom caps filled with herbed breadcrumbs and cheese." },
+                { id: "d6", name: "Italian Wedding Soup", category: "Starters", price: 7.50, description: "A comforting broth with tiny meatballs, greens, and pasta." },
+                { id: "d7", name: "Spaghetti & Meatballs", category: "Mains", price: 18.00, description: "Spaghetti tossed in slow-simmered tomato sauce with house meatballs." },
+                { id: "d8", name: "Chicken Parmigiana", category: "Mains", price: 21.00, description: "Breaded chicken, melted mozzarella, marinara, and linguine." },
+                { id: "d9", name: "Fettuccine Alfredo", category: "Mains", price: 19.00, description: "Fettuccine in a creamy parmesan Alfredo sauce." },
+                { id: "d10", name: "Lasagna della Casa", category: "Mains", price: 20.00, description: "Layers of pasta, beef ragu, ricotta, and mozzarella." },
+                { id: "d11", name: "Sausage & Peppers", category: "Mains", price: 18.50, description: "Italian sausage with sauteed peppers and onions over polenta." },
+                { id: "d12", name: "Shrimp Scampi", category: "Mains", price: 23.00, description: "Garlic butter shrimp with linguine, lemon, and parsley." },
+                { id: "d13", name: "Eggplant Parmesan", category: "Mains", price: 18.00, description: "Crispy eggplant layered with marinara and mozzarella." },
+                { id: "d14", name: "Ravioli di Ricotta", category: "Mains", price: 19.50, description: "Cheese ravioli finished with tomato-basil sauce." },
+                { id: "d15", name: "Mafia Margherita Pizza", category: "Mains", price: 17.00, description: "Thin crust pizza with tomato, fresh mozzarella, and basil." },
+                { id: "d16", name: "Steak Pizzaiola", category: "Mains", price: 26.00, description: "Grilled steak with peppers, onions, and rustic tomato sauce." },
+                { id: "d17", name: "Classic Tiramisu", category: "Desserts", price: 8.00, description: "Espresso-soaked ladyfingers layered with mascarpone cream." },
+                { id: "d18", name: "Cannoli", category: "Desserts", price: 7.00, description: "Crisp pastry shells filled with sweet ricotta and chocolate chips." },
+                { id: "d19", name: "New York Cheesecake", category: "Desserts", price: 8.50, description: "Creamy vanilla cheesecake with a buttery biscuit crust." },
+                { id: "d20", name: "Chocolate Lava Cake", category: "Desserts", price: 9.00, description: "Warm chocolate cake with a rich molten center." },
+                { id: "d21", name: "Espresso", category: "Drinks", price: 3.50, description: "A bold shot of Italian espresso." },
+                { id: "d22", name: "Italian Soda", category: "Drinks", price: 4.50, description: "Sparkling soda with your choice of Italian fruit syrup." },
+                { id: "d23", name: "San Pellegrino", category: "Drinks", price: 4.00, description: "Chilled sparkling mineral water." },
+                { id: "d24", name: "House Lemonade", category: "Drinks", price: 4.00, description: "Fresh lemonade served over ice." }
+            ];
+            const categoryFilters = document.getElementById("categoryFilters");
+            const dishGrid = document.getElementById("dishGrid");
+            const cartItems = document.getElementById("cartItems");
+            const cartCount = document.getElementById("cartCount");
+            const cartTotal = document.getElementById("cartTotal");
+            const orderMessage = document.getElementById("orderMessage");
+            let menu = loadMenu();
+            let cart = {};
+            let activeCategory = "All";
+
+            function loadMenu() {
+                try {
+                    const saved = localStorage.getItem(MENU_KEY);
+                    if (saved !== null) {
+                        const parsed = JSON.parse(saved);
+                        if (Array.isArray(parsed)) return parsed;
+                    }
+                } catch (error) { console.warn("Could not read saved menu.", error); }
+                localStorage.setItem(MENU_KEY, JSON.stringify(DEFAULT_MENU));
+                return DEFAULT_MENU.slice();
+            }
+            function money(value) { return "$" + Number(value).toFixed(2); }
+            function safeText(value) { return String(value ?? ""); }
+
+            function renderFilters() {
+                const categories = ["All", ...new Set(menu.map(item => item.category).filter(Boolean))];
+                categoryFilters.innerHTML = "";
+                categories.forEach(category => {
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.textContent = category;
+                    button.classList.toggle("active", category === activeCategory);
+                    button.addEventListener("click", () => { activeCategory = category; renderFilters(); renderMenu(); });
+                    categoryFilters.appendChild(button);
+                });
+                if (!categories.includes(activeCategory)) activeCategory = "All";
+            }
+
+            function renderMenu() {
+                dishGrid.innerHTML = "";
+                const shown = menu.filter(item => activeCategory === "All" || item.category === activeCategory);
+                if (!shown.length) {
+                    const empty = document.createElement("p");
+                    empty.className = "empty-menu";
+                    empty.textContent = menu.length ? "There are no items in this category." : "Our menu is currently empty. Please check back soon.";
+                    dishGrid.appendChild(empty);
+                    return;
+                }
+                shown.forEach(item => {
+                    const card = document.createElement("article");
+                    card.className = "dish-card";
+                    const title = document.createElement("h3"); title.textContent = safeText(item.name);
+                    const description = document.createElement("p"); description.textContent = safeText(item.description) || "A delicious Mafia favorite.";
+                    const bottom = document.createElement("div"); bottom.className = "dish-bottom";
+                    const price = document.createElement("span"); price.className = "dish-price"; price.textContent = money(item.price);
+                    const add = document.createElement("button"); add.type = "button"; add.className = "add-to-cart"; add.textContent = "Add to Order";
+                    add.addEventListener("click", () => { cart[item.id] = (cart[item.id] || 0) + 1; renderCart(); });
+                    bottom.append(price, add); card.append(title, description, bottom); dishGrid.appendChild(card);
+                });
+            }
+
+            function renderCart() {
+                cartItems.innerHTML = "";
+                const entries = Object.entries(cart).filter(([id, quantity]) => quantity > 0 && menu.some(item => String(item.id) === String(id)));
+                const count = entries.reduce((sum, [, quantity]) => sum + quantity, 0);
+                const total = entries.reduce((sum, [id, quantity]) => {
+                    const item = menu.find(dish => String(dish.id) === String(id));
+                    return sum + Number(item.price) * quantity;
+                }, 0);
+                cartCount.textContent = `(${count})`;
+                cartTotal.textContent = money(total);
+                if (!entries.length) {
+                    cartItems.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
+                    return;
+                }
+                entries.forEach(([id, quantity]) => {
+                    const item = menu.find(dish => String(dish.id) === String(id));
+                    const row = document.createElement("div"); row.className = "cart-row";
+                    const name = document.createElement("span"); name.className = "cart-row-name"; name.textContent = safeText(item.name);
+                    const linePrice = document.createElement("span"); linePrice.textContent = money(Number(item.price) * quantity);
+                    const controls = document.createElement("div"); controls.className = "quantity-controls";
+                    const minus = document.createElement("button"); minus.type = "button"; minus.textContent = "−"; minus.setAttribute("aria-label", `Remove one ${item.name}`);
+                    minus.addEventListener("click", () => { cart[id]--; if (cart[id] <= 0) delete cart[id]; renderCart(); });
+                    const qty = document.createElement("span"); qty.textContent = `Qty: ${quantity}`;
+                    const plus = document.createElement("button"); plus.type = "button"; plus.textContent = "+"; plus.setAttribute("aria-label", `Add one ${item.name}`);
+                    plus.addEventListener("click", () => { cart[id]++; renderCart(); });
+                    const remove = document.createElement("button"); remove.type = "button"; remove.className = "remove-line"; remove.textContent = "Remove";
+                    remove.addEventListener("click", () => { delete cart[id]; renderCart(); });
+                    controls.append(minus, qty, plus, remove); row.append(name, linePrice, controls); cartItems.appendChild(row);
+                });
+            }
+
+            // Prefill checkout details if the customer has signed in on this browser.
+            try {
+                const currentCustomer = JSON.parse(localStorage.getItem("mafiaCurrentCustomer") || "null");
+                if (currentCustomer) {
+                    document.getElementById("customerName").value = currentCustomer.name || "";
+                    document.getElementById("customerEmail").value = currentCustomer.email || "";
+                }
+            } catch (error) { /* Ignore invalid optional profile data. */ }
+
+            function escapeHtml(value) {
+                return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+            }
+
+            function showOrderConfirmation(order) {
+                const placed = new Date(order.placedAt);
+                const ready = new Date(placed.getTime() + 20 * 60 * 1000);
+                const itemRows = order.items.map(item => `
+                <tr>
+                    <td>${escapeHtml(item.name)} × ${item.quantity}</td>
+                    <td>${money(item.price * item.quantity)}</td>
+                </tr>`).join("");
+                document.getElementById("receiptContent").innerHTML = `
+                <h3>THE MAFIA</h3>
+                <p class="receipt-subtitle">Order Receipt</p>
+                <div class="receipt-meta">
+                    <div><strong>Order:</strong> ${escapeHtml(order.orderId)}</div>
+                    <div><strong>Date:</strong> ${escapeHtml(placed.toLocaleDateString())}</div>
+                    <div><strong>Customer:</strong> ${escapeHtml(order.customerName)}</div>
+                    <div><strong>Time:</strong> ${escapeHtml(placed.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }))}</div>
+                    <div><strong>Email:</strong> ${escapeHtml(order.customerEmail)}</div>
+                    <div><strong>Order type:</strong> ${escapeHtml(order.orderType)}</div>
+                </div>
+                <table class="receipt-items">
+                    <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+                    <tbody>${itemRows}</tbody>
+                </table>
+                <div class="receipt-total"><span>Total</span><span>${money(order.total)}</span></div>
+                <div class="receipt-ready">Your order will be ready in approximately 20 minutes.<br>Estimated ready time: ${escapeHtml(ready.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }))}</div>
+                ${order.notes ? `<p class="receipt-notes"><strong>Special instructions:</strong> ${escapeHtml(order.notes)}</p>` : ""}
+                <p class="receipt-subtitle" style="margin-top:1.1rem;">Thank you for choosing The Mafia!</p>`;
+                document.querySelector(".order-page").hidden = true;
+                document.getElementById("orderConfirmation").hidden = false;
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            document.getElementById("checkoutForm").addEventListener("submit", event => {
+                event.preventDefault();
+                const entries = Object.entries(cart).filter(([id, quantity]) => quantity > 0 && menu.some(item => String(item.id) === String(id)));
+                if (!entries.length) { orderMessage.textContent = "Please add at least one item to your order."; return; }
+                const customerName = document.getElementById("customerName").value.trim();
+                const customerEmail = document.getElementById("customerEmail").value.trim().toLowerCase();
+                if (!customerName || !customerEmail) { orderMessage.textContent = "Please enter your name and email."; return; }
+                const items = entries.map(([id, quantity]) => {
+                    const item = menu.find(dish => String(dish.id) === String(id));
+                    return { id: item.id, name: item.name, category: item.category, price: Number(item.price), quantity };
+                });
+                const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+                const order = {
+                    orderId: "MF-" + Date.now().toString().slice(-8),
+                    placedAt: new Date().toISOString(),
+                    customerName, customerEmail,
+                    orderType: document.getElementById("orderType").value,
+                    notes: document.getElementById("orderNotes").value.trim(),
+                    items, total, status: "New"
+                };
+                try {
+                    const existing = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+                    if (!Array.isArray(existing)) throw new Error("Invalid order list");
+                    existing.push(order);
+                    localStorage.setItem(ORDERS_KEY, JSON.stringify(existing));
+                } catch (error) {
+                    orderMessage.textContent = "Your order could not be saved in this browser. Please try again.";
+                    return;
+                }
+                cart = {};
+                document.getElementById("orderNotes").value = "";
+                renderCart();
+                showOrderConfirmation(order);
+            });
+
+            document.getElementById("downloadReceiptButton").addEventListener("click", () => window.print());
+            document.getElementById("continueShoppingButton").addEventListener("click", () => {
+                document.getElementById("orderConfirmation").hidden = true;
+                document.querySelector(".order-page").hidden = false;
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+
+            renderFilters(); renderMenu(); renderCart();
+
+            // Refresh the customer menu immediately when the manager saves changes in another tab.
+            window.addEventListener("storage", event => {
+                if (event.key !== MENU_KEY) return;
+                try {
+                    const updated = event.newValue ? JSON.parse(event.newValue) : [];
+                    menu = Array.isArray(updated) ? updated : [];
+                    Object.keys(cart).forEach(id => {
+                        if (!menu.some(item => String(item.id) === String(id))) delete cart[id];
+                    });
+                    if (activeCategory !== "All" && !menu.some(item => item.category === activeCategory)) activeCategory = "All";
+                    renderFilters(); renderMenu(); renderCart();
+                } catch (error) { console.warn("Could not refresh the menu.", error); }
+            });
+        })();
+    </script>
+
+
+
+    <script>
+        (() => {
+            const key = "mafiaCurrentCustomer";
+            const list = document.querySelector(".site-nav ul");
+            if (!list) return;
+            let customer = null;
+            try { customer = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { }
+            if (!customer) return;
+            const login = list.querySelector('a[href="customerLog.html"]');
+            if (!login) return;
+            const item = document.createElement("li");
+            item.className = "customer-greeting";
+            item.textContent = "Welcome, " + (customer.name || "Customer");
+            list.insertBefore(item, login.closest("li"));
+            login.textContent = "Sign Out";
+            login.href = "#";
+            login.addEventListener("click", event => {
+                event.preventDefault();
+                localStorage.removeItem(key);
+                window.location.href = "index.html";
+            });
+        })();
+    </script>
 </body>
+
 </html>

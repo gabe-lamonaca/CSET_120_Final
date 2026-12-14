@@ -1,230 +1,290 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manager Dashboard</title>
-    <link rel="Stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet">
 </head>
-<body>
-<section>
 
-<div class="managerBox">
-    <div class="managerHeader">
-        <h2>Manager Dashboard</h2>
-        <h3 class="logoutLink"><a href="customerLog.html"><ion-icon name="log-out-outline"></ion-icon> Log Out</a></h3>
-    </div>
+<body class="manager-page">
+    <section class="manager-section">
 
-    <div class="managerContent">
-
-        <!-- Add item form -->
-        <div class="addPanel">
-            <h4 class="panelTitle"><ion-icon name="add-circle-outline"></ion-icon> Add Menu Item</h4>
-            <form id="addForm">
-                <div class="inputBox">
-                    <span class="icon"><ion-icon name="restaurant"></ion-icon></span>
-                    <input type="text" id="itemName" maxlength="40" required>
-                    <label>Dish Name:</label>
-                </div>
-                <div class="inputBox">
-                    <span class="icon"><ion-icon name="cash"></ion-icon></span>
-                    <input type="number" id="itemPrice" min="0" step="0.01" required>
-                    <label>Price ($):</label>
-                </div>
-                <div class="selectBox">
-                    <label for="itemCategory">Category:</label>
-                    <select id="itemCategory">
-                        <option>Starters</option>
-                        <option>Mains</option>
-                        <option>Desserts</option>
-                        <option>Drinks</option>
-                    </select>
-                </div>
-                <div class="inputBox textBox">
-                    <textarea id="itemDesc" placeholder=" "></textarea>
-                    <label>Description (optional):</label>
-                </div>
-                <button type="submit">Add Item</button>
-                <p class="formMsg" id="formMsg"></p>
-            </form>
-        </div>
-
-        <!-- Current menu -->
-        <div class="menuPanel">
-            <div class="menuPanelHeader">
-                <h4 class="panelTitle"><ion-icon name="book-outline"></ion-icon> Current Menu</h4>
-                <span class="itemCount" id="itemCount"></span>
+        <div class="managerBox">
+            <div class="managerHeader">
+                <h2>Manager Dashboard</h2>
+                <h3 class="logoutLink"><a href="customerLog.html"><ion-icon name="log-out-outline"></ion-icon> Log
+                        Out</a></h3>
             </div>
-            <div class="menuList" id="menuList"></div>
+
+            <div class="managerContent">
+
+                <!-- Add item form -->
+                <div class="addPanel">
+                    <h4 class="panelTitle"><ion-icon name="add-circle-outline"></ion-icon> Add Menu Item</h4>
+                    <form id="addForm">
+                        <div class="inputBox">
+                            <span class="icon"><ion-icon name="restaurant"></ion-icon></span>
+                            <input type="text" id="itemName" maxlength="40" required>
+                            <label>Dish Name:</label>
+                        </div>
+                        <div class="inputBox">
+                            <span class="icon"><ion-icon name="cash"></ion-icon></span>
+                            <input type="number" id="itemPrice" min="0" step="0.01" required>
+                            <label>Price ($):</label>
+                        </div>
+                        <div class="selectBox">
+                            <label for="itemCategory">Category:</label>
+                            <select id="itemCategory">
+                                <option>Starters</option>
+                                <option>Mains</option>
+                                <option>Desserts</option>
+                                <option>Drinks</option>
+                            </select>
+                        </div>
+                        <div class="inputBox textBox">
+                            <textarea id="itemDesc" placeholder=" "></textarea>
+                            <label>Description (optional):</label>
+                        </div>
+                        <button type="submit">Add Item</button>
+                        <p class="formMsg" id="formMsg"></p>
+                    </form>
+                </div>
+
+                <!-- Current menu -->
+                <div class="menuPanel">
+                    <div class="menuPanelHeader">
+                        <h4 class="panelTitle"><ion-icon name="book-outline"></ion-icon> Current Menu</h4>
+                        <span class="itemCount" id="itemCount"></span>
+                    </div>
+                    <div class="menuList" id="menuList"></div>
+                </div>
+
+            </div>
         </div>
 
-    </div>
-</div>
+    </section>
 
-</section>
+    <script>
+        const restaurantMenu = "mafiaMenu";
+        const catOrder = ["Starters", "Mains", "Desserts", "Drinks"];
 
-<div class="backgroundBox">
-<h1>The Mafia</h1>
-</div>
+        // Starter menu used the first time the page is opened
+        const setMenu = [
+            { id: "d1", name: "Garlic Bread", category: "Starters", price: 6.50, description: "Toasted ciabatta with garlic butter, parsley, and parmesan." },
+            { id: "d2", name: "Fried Calamari", category: "Starters", price: 11.00, description: "Crispy calamari with lemon and house marinara." },
+            { id: "d3", name: "Bruschetta", category: "Starters", price: 8.00, description: "Grilled bread topped with tomato, basil, garlic, and olive oil." },
+            { id: "d4", name: "Mozzarella Sticks", category: "Starters", price: 9.00, description: "Golden-fried mozzarella with seasoned marinara." },
+            { id: "d5", name: "Stuffed Mushrooms", category: "Starters", price: 10.00, description: "Mushroom caps filled with herbed breadcrumbs and cheese." },
+            { id: "d6", name: "Italian Wedding Soup", category: "Starters", price: 7.50, description: "A comforting broth with tiny meatballs, greens, and pasta." },
+            { id: "d7", name: "Spaghetti & Meatballs", category: "Mains", price: 18.00, description: "Spaghetti tossed in slow-simmered tomato sauce with house meatballs." },
+            { id: "d8", name: "Chicken Parmigiana", category: "Mains", price: 21.00, description: "Breaded chicken, melted mozzarella, marinara, and linguine." },
+            { id: "d9", name: "Fettuccine Alfredo", category: "Mains", price: 19.00, description: "Fettuccine in a creamy parmesan Alfredo sauce." },
+            { id: "d10", name: "Lasagna della Casa", category: "Mains", price: 20.00, description: "Layers of pasta, beef ragu, ricotta, and mozzarella." },
+            { id: "d11", name: "Sausage & Peppers", category: "Mains", price: 18.50, description: "Italian sausage with sauteed peppers and onions over polenta." },
+            { id: "d12", name: "Shrimp Scampi", category: "Mains", price: 23.00, description: "Garlic butter shrimp with linguine, lemon, and parsley." },
+            { id: "d13", name: "Eggplant Parmesan", category: "Mains", price: 18.00, description: "Crispy eggplant layered with marinara and mozzarella." },
+            { id: "d14", name: "Ravioli di Ricotta", category: "Mains", price: 19.50, description: "Cheese ravioli finished with tomato-basil sauce." },
+            { id: "d15", name: "Mafia Margherita Pizza", category: "Mains", price: 17.00, description: "Thin crust pizza with tomato, fresh mozzarella, and basil." },
+            { id: "d16", name: "Steak Pizzaiola", category: "Mains", price: 26.00, description: "Grilled steak with peppers, onions, and rustic tomato sauce." },
+            { id: "d17", name: "Classic Tiramisu", category: "Desserts", price: 8.00, description: "Espresso-soaked ladyfingers layered with mascarpone cream." },
+            { id: "d18", name: "Cannoli", category: "Desserts", price: 7.00, description: "Crisp pastry shells filled with sweet ricotta and chocolate chips." },
+            { id: "d19", name: "New York Cheesecake", category: "Desserts", price: 8.50, description: "Creamy vanilla cheesecake with a buttery biscuit crust." },
+            { id: "d20", name: "Chocolate Lava Cake", category: "Desserts", price: 9.00, description: "Warm chocolate cake with a rich molten center." },
+            { id: "d21", name: "Espresso", category: "Drinks", price: 3.50, description: "A bold shot of Italian espresso." },
+            { id: "d22", name: "Italian Soda", category: "Drinks", price: 4.50, description: "Sparkling soda with your choice of Italian fruit syrup." },
+            { id: "d23", name: "San Pellegrino", category: "Drinks", price: 4.00, description: "Chilled sparkling mineral water." },
+            { id: "d24", name: "House Lemonade", category: "Drinks", price: 4.00, description: "Fresh lemonade served over ice." }
+        ];
 
-<div class="bottomImg">
-<img class="image" src="https://static.vecteezy.com/system/resources/thumbnails/047/601/021/small_2x/black-and-white-silhouette-of-new-york-city-skyline-cut-out-stock-png.png">
-</div>
-  <div class="emptyBorder">
-
-  </div>
-
-<script>
-    const restaurantMenu = "mafiaMenu";
-    const catOrder = ["Starters", "Mains", "Desserts", "Drinks"];
-
-    // Starter menu used the first time the page is opened
-    const setMenu = [
-        { id: "d1", name: "Garlic Bread", category: "Starters", price: 6.50, description: "Toasted ciabatta with garlic butter and parsley" },
-        { id: "d2", name: "Fried Calamari", category: "Starters", price: 11.00, description: "Served with marinara and lemon" },
-        { id: "d3", name: "Spaghetti & Meatballs", category: "Mains", price: 18.00, description: "Nonna's recipe, slow-cooked sugo" },
-        { id: "d4", name: "Chicken Parmigiana", category: "Mains", price: 21.00, description: "Breaded cutlet, mozzarella, side of linguine" },
-        { id: "d5", name: "Cannoli", category: "Desserts", price: 7.00, description: "Sweet ricotta, pistachio, chocolate chips" },
-        { id: "d6", name: "Espresso", category: "Drinks", price: 3.50, description: "" }
-    ];
-
-    function loadMenu() {
-        try {
-            const saved = localStorage.getItem(setMenu);
-            if (saved) return JSON.parse(saved);
-        } catch (e) {}
-        return setMenu.slice();
-    }
-
-    function saveMenu() {
-        try {
-            localStorage.setItem(restaurantMenu, JSON.stringify(menu));
-        } catch (e) {}
-    }
-
-    let menu = loadMenu();
-
-    const menuList = document.getElementById("menuList");
-    const itemCount = document.getElementById("itemCount");
-    const form = document.getElementById("addForm");
-    const formMsg = document.getElementById("formMsg");
-
-    function formatPrice(price) {
-        return "$" + Number(price).toFixed(2);
-    }
-
-    function renderMenu() {
-        menuList.innerHTML = "";
-        itemCount.textContent = menu.length + (menu.length === 1 ? " item" : " items");
-
-        if (menu.length === 0) {
-            const empty = document.createElement("p");
-            empty.className = "emptyMsg";
-            empty.textContent = "The menu is empty. Add your first dish!";
-            menuList.appendChild(empty);
-            return;
-        }
-
-        // Show categories in a fixed order, then any others
-        const categories = catOrder.concat(
-            [new Set(menu.map(i => i.category))].filter(c => !catOrder.includes(c))
-        );
-
-        categories.forEach(category => {
-            const items = menu.filter(i => i.category === category);
-            if (items.length === 0) return;
-
-            const title = document.createElement("h5");
-            title.className = "categoryTitle";
-            title.textContent = category;
-            menuList.appendChild(title);
-
-            items.forEach(item => {
-                const row = document.createElement("div");
-                row.className = "menuItem";
-
-                const info = document.createElement("div");
-                info.className = "itemInfo";
-
-                const name = document.createElement("p");
-                name.className = "itemName";
-                name.textContent = item.name;
-                info.appendChild(name);
-
-                if (item.description) {
-                    const desc = document.createElement("p");
-                    desc.className = "itemDesc";
-                    desc.textContent = item.description;
-                    info.appendChild(desc);
+        function loadMenu() {
+            try {
+                const saved = localStorage.getItem(restaurantMenu);
+                if (saved !== null) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) return parsed;
                 }
-
-                const price = document.createElement("span");
-                price.className = "itemPrice";
-                price.textContent = formatPrice(item.price);
-
-                const del = document.createElement("button");
-                del.className = "deleteBtn";
-                del.type = "button";
-                del.title = "Delete " + item.name;
-                del.innerHTML = '<ion-icon name="trash-outline"></ion-icon>';
-                del.addEventListener("click", () => deleteItem(item.id, item.name));
-
-                row.appendChild(info);
-                row.appendChild(price);
-                row.appendChild(del);
-                menuList.appendChild(row);
-            });
-        });
-    }
-
-    // function showMessage(text) {
-    //     formMsg.textContent = text;
-    //     clearTimeout(showMessage.timer);
-    //     showMessage.timer = setTimeout(() => formMsg.textContent = "", 2500);
-    // }
-
-    function deleteItem(id, name) {
-        if (!confirm('Remove "' + name + '" from the menu?')) return;
-        menu = menu.filter(i => i.id !== id);
-        saveMenu();
-        renderMenu();
-        // showMessage('"' + name + '" removed.');
-    }
-
-    form.addEventListener("submit", e => {
-        e.preventDefault();
-
-        const name = document.getElementById("itemName").value.trim();
-        const price = parseFloat(document.getElementById("itemPrice").value);
-        const category = document.getElementById("itemCategory").value;
-        const description = document.getElementById("itemDesc").value.trim();
-
-        if (!name || isNaN(price) || price < 0) {
-            showMessage("Please enter a name and a valid price.");
-            return;
+                localStorage.setItem(restaurantMenu, JSON.stringify(setMenu));
+            } catch (e) { }
+            return setMenu.slice();
         }
 
-        menu.push({
-            id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-            name: name,
-            category: category,
-            price: price,
-            description: description
+        function saveMenu() {
+            try {
+                localStorage.setItem(restaurantMenu, JSON.stringify(menu));
+            } catch (e) { }
+        }
+
+        let menu = loadMenu();
+
+        const menuList = document.getElementById("menuList");
+        const itemCount = document.getElementById("itemCount");
+        const form = document.getElementById("addForm");
+        const formMsg = document.getElementById("formMsg");
+
+        function formatPrice(price) {
+            return "$" + Number(price).toFixed(2);
+        }
+
+        function renderMenu() {
+            menuList.innerHTML = "";
+            itemCount.textContent = menu.length + (menu.length === 1 ? " item" : " items");
+
+            if (menu.length === 0) {
+                const empty = document.createElement("p");
+                empty.className = "emptyMsg";
+                empty.textContent = "The menu is empty. Add your first dish!";
+                menuList.appendChild(empty);
+                return;
+            }
+
+            // Show categories in a fixed order, then any others
+            const extraCategories = [...new Set(menu.map(i => i.category))]
+                .filter(category => !catOrder.includes(category));
+            const categories = catOrder.concat(extraCategories);
+
+            categories.forEach(category => {
+                const items = menu.filter(i => i.category === category);
+                if (items.length === 0) return;
+
+                const title = document.createElement("h5");
+                title.className = "categoryTitle";
+                title.textContent = category;
+                menuList.appendChild(title);
+
+                items.forEach(item => {
+                    const row = document.createElement("div");
+                    row.className = "menuItem";
+
+                    const info = document.createElement("div");
+                    info.className = "itemInfo";
+
+                    const name = document.createElement("p");
+                    name.className = "itemName";
+                    name.textContent = item.name;
+                    info.appendChild(name);
+
+                    if (item.description) {
+                        const desc = document.createElement("p");
+                        desc.className = "itemDesc";
+                        desc.textContent = item.description;
+                        info.appendChild(desc);
+                    }
+
+                    const price = document.createElement("span");
+                    price.className = "itemPrice";
+                    price.textContent = formatPrice(item.price);
+
+                    const edit = document.createElement("button");
+                    edit.className = "editBtn";
+                    edit.type = "button";
+                    edit.textContent = "Edit";
+                    edit.title = "Edit " + item.name;
+                    edit.addEventListener("click", () => editItem(item.id));
+
+                    const del = document.createElement("button");
+                    del.className = "deleteBtn";
+                    del.type = "button";
+                    del.title = "Delete " + item.name;
+                    del.innerHTML = '<ion-icon name="trash-outline" aria-hidden="true"></ion-icon><span class="deleteLabel">Delete</span>';
+                    del.addEventListener("click", () => deleteItem(item.id, item.name));
+
+                    row.appendChild(info);
+                    row.appendChild(price);
+                    row.appendChild(edit);
+                    row.appendChild(del);
+                    menuList.appendChild(row);
+                });
+            });
+        }
+
+        function editItem(id) {
+            const item = menu.find(entry => String(entry.id) === String(id));
+            if (!item) return;
+            const name = prompt("Item name:", item.name);
+            if (name === null) return;
+            const priceText = prompt("Price:", item.price);
+            if (priceText === null) return;
+            const price = Number(priceText);
+            if (!name.trim() || !Number.isFinite(price) || price < 0) {
+                showMessage("Please enter a valid name and price.");
+                return;
+            }
+            const category = prompt("Category (Starters, Mains, Desserts, Drinks):", item.category);
+            if (category === null) return;
+            const description = prompt("Description:", item.description || "");
+            if (description === null) return;
+            item.name = name.trim();
+            item.price = price;
+            item.category = category.trim() || item.category;
+            item.description = description.trim();
+            saveMenu();
+            renderMenu();
+            showMessage("Menu item updated.");
+        }
+
+        function showMessage(text) {
+            formMsg.textContent = text;
+            clearTimeout(showMessage.timer);
+            showMessage.timer = setTimeout(() => formMsg.textContent = "", 2500);
+        }
+
+        function deleteItem(id, name) {
+            if (!confirm('Remove "' + name + '" from the menu?')) return;
+            menu = menu.filter(i => String(i.id) !== String(id));
+            saveMenu();
+            renderMenu();
+            showMessage('"' + name + '" removed.');
+        }
+
+        form.addEventListener("submit", e => {
+            e.preventDefault();
+
+            const name = document.getElementById("itemName").value.trim();
+            const price = parseFloat(document.getElementById("itemPrice").value);
+            const category = document.getElementById("itemCategory").value;
+            const description = document.getElementById("itemDesc").value.trim();
+
+            if (!name || isNaN(price) || price < 0) {
+                showMessage("Please enter a name and a valid price.");
+                return;
+            }
+
+            menu.push({
+                id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+                name: name,
+                category: category,
+                price: price,
+                description: description
+            });
+
+            saveMenu();
+            renderMenu();
+            form.reset();
+            showMessage('"' + name + '" added to ' + category + '.');
         });
 
-        saveMenu();
         renderMenu();
-        form.reset();
-        // showMessage('"' + name + '" added to ' + category + '.');
-    });
 
-    renderMenu();
-</script>
+        window.addEventListener("storage", event => {
+            if (event.key !== restaurantMenu) return;
+            try {
+                menu = event.newValue ? JSON.parse(event.newValue) : [];
+                if (!Array.isArray(menu)) menu = [];
+                renderMenu();
+                showMessage("Menu refreshed from another tab.");
+            } catch (error) {
+                console.warn("Could not refresh the shared menu.", error);
+            }
+        });
+    </script>
 
-<script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
-<script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
 </body>
+
 </html>
