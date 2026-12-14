@@ -142,7 +142,6 @@
                 return;
             }
 
-            // Show categories in a fixed order, then any others
             const extraCategories = [...new Set(menu.map(i => i.category))]
                 .filter(category => !catOrder.includes(category));
             const categories = catOrder.concat(extraCategories);
