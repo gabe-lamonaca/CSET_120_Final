@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,125 +10,128 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet">
 </head>
+
 <body>
-<section class="authSection">
+    <section class="authSection">
 
-<div class="loginBoxSignUp">
-    <form id="signUpForm">
-    <h2 class="signupHeader">Join the Family</h2>
-    <div class="inputBox">
-        <span class="icon"><ion-icon name="person"></ion-icon></span>
-        <input type="text" id="customerName" autocomplete="name" required>
-        <label>First & Last Name:</label>
-    </div>
-    <div class="inputBox">
-        <span class="icon"><ion-icon name="call"></ion-icon></span>
-        <input type="tel" id="customerPhone" autocomplete="tel">
-        <label>Phone Number:</label>
-    </div>
-    <div class="inputBox">
-        <span class="icon"><ion-icon name="mail"></ion-icon></span>
-        <input type="email" id="customerEmail" autocomplete="email" required>
-        <label>Email:</label>
-    </div>
-    <div class="inputBox">
-        <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
-        <input type="password" id="customerPass" autocomplete="new-password" minlength="6" required>
-        <label>Password:</label>
-    </div>
-    <div class="rememberForget">
-        <label><input type="checkbox"> Remember me</label>
-    </div>
-    <button type="submit">Create Account</button>
+        <div class="loginBoxSignUp">
+            <form id="signUpForm">
+                <h2 class="signupHeader">Join the Family</h2>
+                <div class="inputBox">
+                    <span class="icon"><ion-icon name="person"></ion-icon></span>
+                    <input type="text" id="customerName" autocomplete="name" required>
+                    <label>First & Last Name:</label>
+                </div>
+                <div class="inputBox">
+                    <span class="icon"><ion-icon name="call"></ion-icon></span>
+                    <input type="tel" id="customerPhone" autocomplete="tel">
+                    <label>Phone Number:</label>
+                </div>
+                <div class="inputBox">
+                    <span class="icon"><ion-icon name="mail"></ion-icon></span>
+                    <input type="email" id="customerEmail" autocomplete="email" required>
+                    <label>Email:</label>
+                </div>
+                <div class="inputBox">
+                    <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+                    <input type="password" id="customerPass" autocomplete="new-password" minlength="6" required>
+                    <label>Password:</label>
+                </div>
+                <div class="rememberForget">
+                    <label><input type="checkbox"> Remember me</label>
+                </div>
+                <button type="submit">Create Account</button>
 
-    <div>
-        <h3><a href="customerLog.html">Customer Login</a></h3>
+                <div>
+                    <h3><a href="customerLog.html">Customer Login</a></h3>
+                </div>
+            </form>
+        </div>
+
+    </section>
+
+    <div class="backgroundBox">
+        <h1>The Mafia</h1>
     </div>
-    </form>
-</div>
 
-</section>
-
-<div class="backgroundBox">
-<h1>The Mafia</h1>
-</div>
-  
-<div class="bottomImg">
-<img class="image" src="https://static.vecteezy.com/system/resources/thumbnails/047/601/021/small_2x/black-and-white-silhouette-of-new-york-city-skyline-cut-out-stock-png.png">
-</div>
+    <div class="bottomImg">
+        <img class="image"
+            src="https://static.vecteezy.com/system/resources/thumbnails/047/601/021/small_2x/black-and-white-silhouette-of-new-york-city-skyline-cut-out-stock-png.png">
+    </div>
     <div class="emptyBorder">
 
-</div>
+    </div>
 
-<script>
-const CUSTOMER_STORAGE_KEY = "mafiaCustomers";
+    <script>
+        const CUSTOMER_STORAGE_KEY = "mafiaCustomers";
 
-function getCustomers() {
-    try {
-        return JSON.parse(localStorage.getItem(CUSTOMER_STORAGE_KEY)) || [];
-    } catch (error) {
-        return [];
-    }
-}
+        function getCustomers() {
+            try {
+                return JSON.parse(localStorage.getItem(CUSTOMER_STORAGE_KEY)) || [];
+            } catch (error) {
+                return [];
+            }
+        }
 
-document.getElementById("signUpForm").addEventListener("submit", function (event) {
-    event.preventDefault();
+        document.getElementById("signUpForm").addEventListener("submit", function (event) {
+            event.preventDefault();
 
-    const name = document.getElementById("customerName").value.trim();
-    const phone = document.getElementById("customerPhone").value.trim();
-    const email = document.getElementById("customerEmail").value.trim().toLowerCase();
-    const password = document.getElementById("customerPass").value;
+            const name = document.getElementById("customerName").value.trim();
+            const phone = document.getElementById("customerPhone").value.trim();
+            const email = document.getElementById("customerEmail").value.trim().toLowerCase();
+            const password = document.getElementById("customerPass").value;
 
-    if (!name || !email || !password) {
-        alert("Please complete your name, email, and password.");
-        return;
-    }
-    if (password.length < 6) {
-        alert("Please choose a password with at least 6 characters.");
-        return;
-    }
+            if (!name || !email || !password) {
+                alert("Please complete your name, email, and password.");
+                return;
+            }
+            if (password.length < 6) {
+                alert("Please choose a password with at least 6 characters.");
+                return;
+            }
 
-    const customers = getCustomers();
-    if (customers.some(user => user.email && user.email.toLowerCase() === email)) {
-        alert("An account with that email already exists. Please log in.");
-        return;
-    }
+            const customers = getCustomers();
+            if (customers.some(user => user.email && user.email.toLowerCase() === email)) {
+                alert("An account with that email already exists. Please log in.");
+                return;
+            }
 
-    customers.push({ name, phone, email, password });
-    localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify(customers));
+            customers.push({ name, phone, email, password });
+            localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify(customers));
 
-    alert("Your account has been created. You can now log in.");
-    window.location.href = "customerLog.html";
-});
-</script>
-
-
-<script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
-<script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+            alert("Your account has been created. You can now log in.");
+            window.location.href = "customerLog.html";
+        });
+    </script>
 
 
-<script>
-(() => {
-    const key = "mafiaCurrentCustomer";
-    const list = document.querySelector(".site-nav ul");
-    if (!list) return;
-    let customer = null;
-    try { customer = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) {}
-    if (!customer) return;
-    const login = list.querySelector('a[href="customerLog.html"]');
-    if (!login) return;
-    const item = document.createElement("li");
-    item.className = "customer-greeting";
-    item.textContent = "Welcome, " + (customer.name || "Customer");
-    list.insertBefore(item, login.closest("li"));
-    login.textContent = "Sign Out";
-    login.href = "#";
-    login.addEventListener("click", event => {
-        event.preventDefault();
-        localStorage.removeItem(key);
-        window.location.href = "index.html";
-    });
-})();
-</script>
+    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+
+
+    <script>
+        (() => {
+            const key = "mafiaCurrentCustomer";
+            const list = document.querySelector(".site-nav ul");
+            if (!list) return;
+            let customer = null;
+            try { customer = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { }
+            if (!customer) return;
+            const login = list.querySelector('a[href="customerLog.html"]');
+            if (!login) return;
+            const item = document.createElement("li");
+            item.className = "customer-greeting";
+            item.textContent = "Welcome, " + (customer.name || "Customer");
+            list.insertBefore(item, login.closest("li"));
+            login.textContent = "Sign Out";
+            login.href = "#";
+            login.addEventListener("click", event => {
+                event.preventDefault();
+                localStorage.removeItem(key);
+                window.location.href = "index.html";
+            });
+        })();
+    </script>
 </body>
+
 </html>

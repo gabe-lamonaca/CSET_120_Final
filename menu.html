@@ -641,14 +641,15 @@
                 });
             }
 
-            // Prefill checkout details if the customer has signed in on this browser.
+            // Prefill checkout details if the customer has signed in on this browser
             try {
                 const currentCustomer = JSON.parse(localStorage.getItem("mafiaCurrentCustomer") || "null");
                 if (currentCustomer) {
                     document.getElementById("customerName").value = currentCustomer.name || "";
                     document.getElementById("customerEmail").value = currentCustomer.email || "";
                 }
-            } catch (error) { /* Ignore invalid optional profile data. */ }
+                /* Ignore invalid optional profile data*/
+            } catch (error) { }
 
             function escapeHtml(value) {
                 return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
