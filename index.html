@@ -1,53 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="theme-color" content="#11110f">
-        <title>The Mafia</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <nav>
-            <h1 id="title">The Mafia</h1>
-            <ul>
-                <li class="navlink"><a href="index.html">Home</a></li>
-                <li class="navlink"><a href="reveiw.html">Reveiw</a></li>
-                <li class="navlink"><a href="menu.html">Menu</a></li>
-                <li class="navlink"><a href="customerLog.html">Login</a></li>
-            </ul>
-        </nav>
 
-        <header>
-            <div id="hero-banner">
-                <h1>The Mafia Restaurant</h1>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11110f">
+    <title>The Mafia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-brand" href="index.html">The Mafia</a>
+        <ul>
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="menu.html">Menu &amp; Order</a></li>
+            <li><a href="reveiw.html">Reviews</a></li>
+            <li><a href="customerLog.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div id="hero-banner">
+            <h1>The Mafia Restaurant</h1>
+            <p>Authentic Italian comfort food, made with a little family pride.</p>
+        </div>
+    </header>
+    <section>
+        <article class="card">
+            <div class="card-text">
+                <h2>Fresh from Our Kitchen</h2>
+                <p>Explore classic Italian favorites, hearty pasta dishes, family-style starters, and something sweet to
+                    finish.</p>
+                <a href="menu.html" class="buttonlink">View Our Menu</a>
             </div>
-        </header>
-        <section>
-            <article class="card">
-                <img src="" alt="">
-                <div class="card-text">
-                    <h2>Check out our Menu!</h2>
-                    <p></p>
-                    <a href="menu.html" class="buttonlink">Veiw Our Menu</a>
-                </div>
-                
-            </article>
+        </article>
 
-            <article class="card">
-                <div class="card-text">
-                    <h2>Leave a Reveiw!</h2>
-                    <p></p>
-                    <a href="review.html">Leave a Reveiw</a>
-                </div>
-                <img src="" alt="">
-            </article>
-        </section>
-        <footer>
-            <p>&copy;The Mafia 2026</p>
-        </footer>
-    </body>
+        <article class="card">
+            <div class="card-text">
+                <h2>Your Table, Your Story</h2>
+                <p>Had a great meal? Let us know how we did. Your feedback helps our family make every visit better.</p>
+                <a href="reveiw.html" class="buttonlink">Leave a Review</a>
+            </div>
+        </article>
+    </section>
+
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <h2>The Mafia</h2>
+                <p>Good food. Good company. A little family tradition.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu &amp; Order</a>
+                <a href="reveiw.html">Reviews</a>
+                <a href="customerLog.html">Customer Login</a>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact the Store</h3>
+                <p><strong>Address:</strong> 123 Mulberry Street, New York, NY 10013</p>
+                <p><strong>Phone:</strong> <a href="tel:+12125550147">(212) 555-0147</a></p>
+                <p><strong>Email:</strong> <a href="mailto:mafia@example.com">mafia@example.com</a></p>
+                <p><strong>Hours:</strong> Daily, 11:00 AM – 10:00 PM</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        (() => {
+            const key = "mafiaCurrentCustomer";
+            const list = document.querySelector(".site-nav ul");
+            if (!list) return;
+            let customer = null;
+            try { customer = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { }
+            if (!customer) return;
+            const login = list.querySelector('a[href="customerLog.html"]');
+            if (!login) return;
+            const item = document.createElement("li");
+            item.className = "customer-greeting";
+            item.textContent = "Welcome, " + (customer.name || "Customer");
+            list.insertBefore(item, login.closest("li"));
+            login.textContent = "Sign Out";
+            login.href = "#";
+            login.addEventListener("click", event => {
+                event.preventDefault();
+                localStorage.removeItem(key);
+                window.location.href = "index.html";
+            });
+        })();
+    </script>
+</body>
+
 </html>

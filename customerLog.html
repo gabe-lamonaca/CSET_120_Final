@@ -1,1 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet">
+
+    <style>
+        .return-home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 40px;
+            margin-top: 10px;
+            padding: 8px 14px;
+            border: 1px solid rgba(255, 255, 255, .7);
+            border-radius: 80px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: background .2s ease, color .2s ease;
+        }
+
+        .return-home:hover {
+            background: white;
+            color: #202020;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="authSection">
+
+        <div class="loginBox">
+            <form id="customerLogin" class="login-form">
+                <h2>Customer Login</h2>
+                <div class="inputBox">
+                    <span class="icon"><ion-icon name="mail"></ion-icon></span>
+                    <input type="email" id="customerEmail" name="email" autocomplete="email" required>
+                    <label>Email:</label>
+                </div>
+                <div class="inputBox">
+                    <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+                    <input type="password" id="customerPassword" name="password" autocomplete="current-password"
+                        required>
+                    <label>Password:</label>
+                </div>
+                <div class="rememberForget">
+                    <label><input type="checkbox"> Remember me </label>
+                    <a href="#">Forgot Password?</a>
+                </div>
+                <button type="submit">Login</button>
+                <a class="return-home" href="index.html">Return to Home</a>
+                <div class="register">
+                    <p>Don't have an Account? <a href="signUp.html">Sign Up</a></p>
+                </div>
+                <div>
+                    <h3><a href="manLog.html">Manager Login</a></h3>
+                </div>
+            </form>
+        </div>
+
+    </section>
+
+    <div class="backgroundBox">
+        <h1>The Mafia</h1>
+    </div>
+
+    <div class="bottomImg">
+        <img class="image"
+            src="https://static.vecteezy.com/system/resources/thumbnails/047/601/021/small_2x/black-and-white-silhouette-of-new-york-city-skyline-cut-out-stock-png.png">
+    </div>
+    <div class="emptyBorder">
+
+    </div>
+
+
+    <script>
+        const CUSTOMER_STORAGE_KEY = "mafiaCustomers";
+        const REMEMBERED_EMAIL_KEY = "mafiaRememberedEmail";
+
+        function getCustomers() {
+            try {
+                return JSON.parse(localStorage.getItem(CUSTOMER_STORAGE_KEY)) || [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        const loginForm = document.getElementById("customerLogin");
+        const emailInput = document.getElementById("customerEmail");
+        const passwordInput = document.getElementById("customerPassword");
+        const rememberCheckbox = loginForm.querySelector('input[type="checkbox"]');
+
+        // Restore the email only when the customer previously chose Remember me.
+        emailInput.value = localStorage.getItem(REMEMBERED_EMAIL_KEY) || "";
+        rememberCheckbox.checked = Boolean(emailInput.value);
+
+        loginForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const email = emailInput.value.trim().toLowerCase();
+            const password = passwordInput.value;
+            const customers = getCustomers();
+            const customer = customers.find(user =>
+                user.email && user.email.toLowerCase() === email && user.password === password
+            );
+
+            if (!customer) {
+                alert("Email or password is incorrect. If you do not have an account, please sign up first.");
+                return;
+            }
+
+            if (rememberCheckbox.checked) {
+                localStorage.setItem(REMEMBERED_EMAIL_KEY, email);
+            } else {
+                localStorage.removeItem(REMEMBERED_EMAIL_KEY);
+            }
+
+            // Store the signed-in customer's basic profile for other pages to use.
+            localStorage.setItem("mafiaCurrentCustomer", JSON.stringify({
+                name: customer.name,
+                email: customer.email
+            }));
+
+            window.location.href = "index.html";
+        });
+    </script>
+    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+    <script>
+        (() => {
+            const key = "mafiaCurrentCustomer";
+            const list = document.querySelector(".site-nav ul");
+            if (!list) return;
+            let customer = null;
+            try { customer = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { }
+            if (!customer) return;
+            const login = list.querySelector('a[href="customerLog.html"]');
+            if (!login) return;
+            const item = document.createElement("li");
+            item.className = "customer-greeting";
+            item.textContent = "Welcome, " + (customer.name || "Customer");
+            list.insertBefore(item, login.closest("li"));
+            login.textContent = "Sign Out";
+            login.href = "#";
+            login.addEventListener("click", event => {
+                event.preventDefault();
+                localStorage.removeItem(key);
+                window.location.href = "index.html";
+            });
+        })();
+    </script>
+</body>
+
+</html>
