@@ -1,4 +1,3 @@
-/* The Mafia — shared layout with the original charcoal, navy and ivory theme */
 :root {
     color-scheme: dark;
     --color-bg: #4A4A4B;
@@ -12,9 +11,7 @@
     --content-width: 1000px;
 }
 
-*,
-*::before,
-*::after {
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
@@ -26,27 +23,21 @@ html {
 body {
     min-height: 100vh;
     margin: 0;
+    display: block;
     background: var(--color-bg);
     color: var(--color-text);
     font: 16px/1.6 "Amarante", Georgia, serif;
     font-weight: 400;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
 }
 
-h1,
-h2,
-h3 {
+h1, h2, h3 {
     margin: 0 0 .75rem;
     font-family: "Amarante", Georgia, serif;
     font-weight: 400;
     line-height: 1.2;
 }
 
-p {
-    margin: 0 0 1rem;
-}
+p { margin: 0 0 1rem; }
 
 /* Navigation */
 nav {
@@ -77,9 +68,7 @@ nav ul {
     list-style: none;
 }
 
-nav li {
-    margin: 0;
-}
+nav li { margin: 0; }
 
 nav a {
     color: #ffffff;
@@ -94,21 +83,24 @@ nav a[aria-current="page"] {
     color: azure;
 }
 
-
-body>header,
-body>main:not(.manager-main),
-body>section,
-body>footer {
+/* Shared page frame */
+body > header,
+body > main:not(.manager-main),
+body > section,
+body > footer {
     width: min(calc(100% - 2rem), var(--content-width));
     margin-right: auto;
     margin-left: auto;
 }
 
-
-body>section.authSection,
-body>section:has(.loginBox),
-body>section:has(.loginBoxSignUp),
-body>section:has(.managerBox) {
+/* Page-type layout fixes.
+   The original shared section rule is for content pages; authentication and
+   manager sections need their own full-width flex layout. */
+/* Authentication and manager pages must not inherit the homepage grid. */
+body > section.authSection,
+body > section:has(.loginBox),
+body > section:has(.loginBoxSignUp),
+body > section:has(.managerBox) {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -119,7 +111,7 @@ body>section:has(.managerBox) {
     gap: 0;
 }
 
-body>header {
+body > header {
     display: grid;
     min-height: 260px;
     place-items: center;
@@ -141,7 +133,7 @@ body>header {
     color: var(--color-muted);
 }
 
-body>section {
+body > section {
     display: grid;
     gap: 1.5rem;
     margin-bottom: 3rem;
@@ -162,18 +154,9 @@ article.card {
     box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
 }
 
-article.card .card-text {
-    flex: 1;
-    min-width: 0;
-}
-
-article.card h2 {
-    font-size: clamp(1.6rem, 4vw, 2.2rem);
-}
-
-article.card p {
-    color: #e0e0e0;
-}
+article.card .card-text { flex: 1; min-width: 0; }
+article.card h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+article.card p { color: #e0e0e0; }
 
 article.card img {
     display: block;
@@ -184,14 +167,10 @@ article.card img {
 }
 
 article.card img:not([src]),
-article.card img[src=""] {
-    display: none;
-}
+article.card img[src=""] { display: none; }
 
 /* Links and buttons */
-a {
-    color: azure;
-}
+a { color: azure; }
 
 .buttonlink,
 article.card a,
@@ -230,29 +209,20 @@ select:focus-visible {
     outline-offset: 3px;
 }
 
-input,
-textarea,
-select {
+input, textarea, select {
     max-width: 100%;
     font: inherit;
 }
 
-/* Shared form style */
-.review-form,
-.login-form {
+/* Shared form helpers used by review and login pages */
+.review-form, .login-form {
     display: grid;
     gap: 1rem;
     width: 100%;
 }
 
-.form-group {
-    display: grid;
-    gap: .4rem;
-}
-
-.form-group label {
-    font-weight: 700;
-}
+.form-group { display: grid; gap: .4rem; }
+.form-group label { font-weight: 700; }
 
 .form-group input,
 .form-group textarea,
@@ -266,24 +236,19 @@ select {
     color: #252525;
 }
 
-.form-group textarea {
-    min-height: 120px;
-    resize: vertical;
-}
+.form-group textarea { min-height: 120px; resize: vertical; }
 
 /* Footer */
-body>footer {
+body > footer {
     padding: 1.5rem 0 2rem;
     border-top: 1px solid rgba(255, 255, 255, .2);
     color: #e0e0e0;
     text-align: center;
 }
 
-body>footer p {
-    margin: 0;
-}
+body > footer p { margin: 0; }
 
-/*Authentication styling*/
+/* Authentication layout: add class="authSection" to the form's section */
 .authSection {
     display: flex;
     justify-content: center;
@@ -295,7 +260,7 @@ body>footer p {
     background-position: center;
 }
 
-.loginBox {
+.loginBox{
     position: relative;
     width: min(100%, 400px);
     min-height: 450px;
@@ -310,8 +275,7 @@ body>footer p {
     backdrop-filter: blur(15px);
     z-index: 4;
 }
-
-.loginBoxSignUp {
+.loginBoxSignUp{
     position: relative;
     width: min(100%, 400px);
     min-height: 550px;
@@ -326,29 +290,27 @@ body>footer p {
     z-index: 4;
 }
 
-.signupHeader {
+.signupHeader{
     margin-top: 30px;
 }
 
-h2 {
+h2{
     font-size: 30px;
-    color: white;
+    color:white;
     text-align: center;
 }
 
-h3 {
+h3{
     font-size: 15px;
     text-align: center;
     color: white;
     margin-top: 10px;
 }
-
-h3 a {
+h3 a{
     text-decoration: none;
     color: white;
 }
-
-h3 a:hover {
+h3 a:hover{
     text-decoration: underline;
 }
 
@@ -358,14 +320,14 @@ h3 a:hover {
     max-width: 310px;
 }
 
-.inputBox {
+.inputBox{
     position: relative;
     width: 100%;
     margin: 30px 0;
     border-bottom: 2px solid azure;
 }
 
-.inputBox label {
+.inputBox label{
     position: absolute;
     top: 50%;
     left: 5px;
@@ -375,7 +337,7 @@ h3 a:hover {
     pointer-events: none;
 }
 
-.inputBox input {
+.inputBox input{
     width: 100%;
     height: 50px;
     background: transparent;
@@ -387,17 +349,17 @@ h3 a:hover {
 }
 
 .inputBox input:focus~label,
-.inputBox input:valid~label {
+.inputBox input:valid~label{
     top: -5px
 }
 
-.inputBox .icon {
+.inputBox .icon{
     position: absolute;
     right: 8px;
     color: white;
 }
 
-.rememberForget {
+.rememberForget{
     margin: -15px 0 15px;
     font-size: 14px;
     color: white;
@@ -405,16 +367,15 @@ h3 a:hover {
     justify-content: space-between;
 }
 
-.rememberForget a {
-    color: azure;
-    text-decoration: none;
+.rememberForget a{
+color: azure;
+text-decoration: none;
 }
-
-.rememberForget a:hover {
+.rememberForget a:hover{
     text-decoration: underline;
 }
 
-button {
+button{
     width: 100%;
     height: 40px;
     background: white;
@@ -428,28 +389,27 @@ button {
     margin-top: 10px;
     margin-bottom: 5px;
 }
-
-button:hover {
+button:hover{
     transform: scale(1.05);
 }
 
-.register {
+.register{
     font-size: 12;
     color: white;
     text-align: center;
     margin-top: 20px;
 }
 
-.register p a {
+.register p a{
     color: white;
     text-decoration: none;
 }
 
-.register p a:hover {
+.register p a:hover{
     text-decoration: underline;
 }
 
-.backgroundBox {
+.backgroundBox{
     width: 100%;
     font-size: 8.5vw;
     font-family: "Amarante", serif;
@@ -459,12 +419,11 @@ button:hover {
     text-align: center;
     white-space: nowrap;
 }
-
-h5 {
+h5{
     font-size: 28px;
 }
 
-.bottomImg {
+.bottomImg{
     position: fixed;
     bottom: 0;
     width: 100%;
@@ -472,21 +431,20 @@ h5 {
     z-index: 2;
 }
 
-.emptyBorder {
+.emptyBorder{
     text-align: center;
     width: 90%;
     height: 700px;
     position: absolute;
     z-index: 1;
-    border: white ridge;
+    border: white ridge ;
     border-radius: 80px;
     position: fixed;
 }
 
+/* Manager dashboard styles - load AFTER style.css */
 
-/* Manager dashboard styles*/
-
-.managerBox {
+.managerBox{
     position: relative;
     width: 900px;
     max-width: 92vw;
@@ -503,7 +461,7 @@ h5 {
     color: white;
 }
 
-.managerHeader {
+.managerHeader{
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -512,25 +470,25 @@ h5 {
     border-bottom: 2px solid azure;
 }
 
-.managerHeader h3 {
+.managerHeader h3{
     margin-top: 0;
 }
 
-.logoutLink a {
+.logoutLink a{
     display: flex;
     align-items: center;
     gap: 6px;
     font-size: 16px;
 }
 
-.managerContent {
+.managerContent{
     display: flex;
     gap: 30px;
     flex: 1;
     min-height: 0;
 }
 
-.panelTitle {
+.panelTitle{
     font-size: 20px;
     font-weight: 400;
     display: flex;
@@ -538,101 +496,29 @@ h5 {
     gap: 8px;
 }
 
-.loginBox form,
-.loginBoxSignUp form {
-    width: 100%;
-    max-width: 310px;
-}
+/* ---------- Add item panel ---------- */
 
-/* Manager menu editing controls */
-.editBtn {
-    width: auto;
-    min-width: 54px;
-    margin: 0 .35rem 0 0;
-    padding: .35rem .65rem;
-    border: 1px solid rgba(255, 255, 255, .65);
-    border-radius: 6px;
-    background: transparent;
-    color: #fff;
-    cursor: pointer;
-}
-
-.editBtn:hover {
-    background: #fff;
-    color: #29292c;
-}
-
-body.manager-page {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 1.5rem;
-    overflow-x: hidden;
-}
-
-body.manager-page>section.manager-section {
-    width: 100%;
-    min-height: 0;
-    flex: 1 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem 0;
-    margin: 0;
-}
-
-body.manager-page .managerBox {
-    width: min(1100px, 96vw);
-    max-width: 1100px;
-    height: auto;
-    min-height: min(650px, calc(100vh - 3rem));
-    max-height: calc(100vh - 3rem);
-}
-
-body.manager-page .managerContent {
-    min-height: 0;
-}
-
-body.manager-page .menuPanel {
-    min-height: 0;
-}
-
-body.manager-page .deleteBtn {
-    width: auto;
-    min-width: 78px;
-    height: 36px;
-    padding: 0 .65rem;
-    gap: .35rem;
-    border-radius: 7px;
-    cursor: pointer;
-    pointer-events: auto;
-}
-
-body.manager-page .deleteLabel {
-    font-size: .8rem;
-}
-
-body.manager-page .deleteBtn:focus-visible,
-body.manager-page .editBtn:focus-visible {
-    outline: 2px solid azure;
-    outline-offset: 3px;
-}
-
-/* -------------------- Add item panel -------------------- */
-
-.addPanel {
+.addPanel{
     width: 310px;
     flex-shrink: 0;
 }
 
-.addPanel .inputBox {
+.addPanel .inputBox{
     width: 100%;
     margin: 22px 0;
 }
 
-.selectBox {
+/* hide number spinners so the price box matches the others */
+/* .inputBox input[type=number]::-webkit-outer-spin-button,
+.inputBox input[type=number]::-webkit-inner-spin-button{
+    -webkit-appearance: none;
+    margin: 0;
+} */
+/* .inputBox input[type=number]{
+    -moz-appearance: textfield;
+} */
+
+.selectBox{
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -642,11 +528,11 @@ body.manager-page .editBtn:focus-visible {
     margin-bottom: 10px;
 }
 
-.selectBox label {
+.selectBox label{
     font-size: 16px;
 }
 
-.selectBox select {
+.selectBox select{
     flex: 1;
     height: 36px;
     background: transparent;
@@ -658,11 +544,11 @@ body.manager-page .editBtn:focus-visible {
     cursor: pointer;
 }
 
-.selectBox select option {
+.selectBox select option{
     color: black;
 }
 
-.inputBox textarea {
+.inputBox textarea{
     width: 100%;
     height: 60px;
     background: transparent;
@@ -675,61 +561,58 @@ body.manager-page .editBtn:focus-visible {
     padding: 22px 5px 4px;
 }
 
-.textBox label {
+.textBox label{
     top: 22px;
 }
 
 .inputBox textarea:focus~label,
-.inputBox textarea:not(:placeholder-shown)~label {
+.inputBox textarea:not(:placeholder-shown)~label{
     top: 6px;
     font-size: 13px;
 }
 
-.formMsg {
+.formMsg{
     min-height: 18px;
     text-align: center;
     font-size: 14px;
     margin-top: 8px;
 }
 
-
 /* menu box */
-
-.menuPanel {
+.menuPanel{
     flex: 1;
     display: flex;
     flex-direction: column;
     min-height: 0;
 }
 
-.menuPanelHeader {
+.menuPanelHeader{
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 6px;
 }
 
-.itemCount {
+.itemCount{
     font-size: 14px;
     opacity: .8;
 }
 
-.menuList {
+.menuList{
     flex: 1;
     overflow-y: auto;
     padding-right: 8px;
 }
 
-.menuList::-webkit-scrollbar {
+.menuList::-webkit-scrollbar{
     width: 6px;
 }
-
-.menuList::-webkit-scrollbar-thumb {
+.menuList::-webkit-scrollbar-thumb{
     background: rgba(255, 255, 255, .5);
     border-radius: 10px;
 }
 
-.categoryTitle {
+.categoryTitle{
     font-size: 20px;
     font-weight: 400;
     margin: 14px 0 8px;
@@ -737,7 +620,7 @@ body.manager-page .editBtn:focus-visible {
     border-bottom: 1px solid rgba(255, 255, 255, .3);
 }
 
-.menuItem {
+.menuItem{
     display: flex;
     align-items: center;
     gap: 12px;
@@ -748,33 +631,32 @@ body.manager-page .editBtn:focus-visible {
     transition: background 0.3s ease;
 }
 
-.menuItem:hover {
+.menuItem:hover{
     background: rgba(255, 255, 255, .08);
 }
 
-.itemInfo {
+.itemInfo{
     flex: 1;
     min-width: 0;
 }
 
-.itemName {
+.itemName{
     font-size: 17px;
 }
 
-.itemDesc {
+.itemDesc{
     font-size: 13px;
     opacity: .75;
     margin-top: 2px;
 }
 
-.itemPrice {
+.itemPrice{
     font-size: 17px;
     white-space: nowrap;
 }
 
-
-/* Style for the small delete buttons */
-.deleteBtn {
+/* override the global button style for the small delete buttons */
+.deleteBtn{
     width: 36px;
     height: 36px;
     margin: 0;
@@ -790,167 +672,41 @@ body.manager-page .editBtn:focus-visible {
     transition: transform 0.3s ease, background 0.3s ease;
 }
 
-.deleteBtn:hover {
+.deleteBtn:hover{
     background: #8b1a1a;
     transform: scale(1.1);
 }
 
-.emptyMsg {
+.emptyMsg{
     text-align: center;
     opacity: .8;
     margin-top: 40px;
 }
 
-#errorMsg {
+#errorMsg{
     text-align: center;
     color: white;
 }
 
-body>section.authSection {
-    flex: 1 0 auto;
-    min-height: 0;
-}
+/* ---------- Small screens ----------
 
-body>section:has(.managerBox) {
-    flex: 1 0 auto;
-    min-height: 0;
-}
-
-body>header,
-body>main:not(.manager-main),
-body>section:not(.authSection) {
-    flex-shrink: 0;
-}
-
-.managerBox {
-    min-width: 0;
-}
-
-.managerContent,
-.addPanel,
-.menuPanel {
-    min-width: 0;
-}
-
-.site-nav {
-    flex: 0 0 auto;
-    margin: 0 0 2.25rem;
-}
-
-.site-nav .nav-brand {
-    color: #fff;
-    font-family: "Amarante", Georgia, serif;
-    font-size: clamp(1.7rem, 3vw, 2.25rem);
-    font-weight: 400;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.site-nav ul {
-    margin-left: auto;
-}
-
-.site-nav a[aria-current="page"] {
-    color: azure;
-    text-decoration: underline;
-    text-underline-offset: .3rem;
-}
-
-.site-nav a:hover {
-    color: #d9ffff;
-}
-
-.customer-greeting {
-    color: #d9ffff;
-    font-weight: 700;
-}
-
-.site-footer {
-    width: 100%;
-    max-width: none;
-    margin: auto 0 0 !important;
-    padding: 2.25rem max(1rem, calc((100% - 1000px)/2)) 0;
-    background: #252525;
-    border-top: 2px solid rgba(255, 255, 255, .28);
-    color: #e8e8e8;
-    text-align: left;
-}
-
-.footer-inner {
-    width: min(100%, 1000px);
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1.2fr .8fr 1.2fr;
-    gap: 2rem;
-    padding-bottom: 1.7rem;
-}
-
-.site-footer h2,
-.site-footer h3 {
-    color: #fff;
-    margin: 0 0 .8rem;
-}
-
-.site-footer h2 {
-    font-size: 1.8rem;
-}
-
-.site-footer h3 {
-    font-size: 1.2rem;
-}
-
-.site-footer p {
-    margin: 0 0 .45rem;
-    color: #d2d2d2;
-    font-size: .92rem;
-}
-
-.site-footer a {
-    color: azure;
-    text-decoration: none;
-}
-
-.site-footer a:hover {
-    color: #d9ffff;
-    text-decoration: underline;
-}
-
-.footer-links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: .35rem;
-}
-
-.footer-links h3 {
-    margin-bottom: .45rem;
-}
-
-.footer-note {
-    margin-top: .9rem !important;
-    font-size: .78rem !important;
-    color: #aaa !important;
-}
-
-.footer-bottom {
-    width: min(100%, 1000px);
-    margin: 0 auto;
-    padding: .9rem 0 1rem;
-    border-top: 1px solid rgba(255, 255, 255, .16);
-    text-align: center;
-}
-
-.footer-bottom p {
-    margin: 0;
-    font-size: .82rem;
-}
-
-body>footer.site-footer {
-    width: 100%;
-    max-width: none;
-    margin: auto 0 0;
-}
-
+@media (max-width: 760px){
+    .managerBox{
+        height: auto;
+        max-height: 90vh;
+        padding: 20px 16px;
+    }
+    .managerContent{
+        flex-direction: column;
+        overflow-y: auto;
+    }
+    .addPanel{
+        width: 100%;
+    }
+    .menuList{
+        overflow-y: visible;
+    }
+} */
 
 /* Responsive layouts */
 @media (max-width: 760px) {
@@ -966,20 +722,14 @@ body>footer.site-footer {
         overflow: visible;
     }
 
-    .addPanel {
-        width: 100%;
-    }
-
-    .menuList {
-        max-height: 45vh;
-    }
+    .addPanel { width: 100%; }
+    .menuList { max-height: 45vh; }
 
     .managerHeader {
         gap: 1rem;
         flex-wrap: wrap;
     }
 }
-
 
 @media (max-width: 600px) {
     nav {
@@ -989,13 +739,8 @@ body>footer.site-footer {
         margin-bottom: 1.5rem;
     }
 
-    nav ul {
-        gap: .5rem 1rem;
-    }
-
-    body>header {
-        min-height: 210px;
-    }
+    nav ul { gap: .5rem 1rem; }
+    body > header { min-height: 210px; }
 
     article.card {
         flex-direction: column;
@@ -1008,33 +753,39 @@ body>footer.site-footer {
         max-height: 260px;
     }
 
-    .loginBox,
-    .loginBoxSignUp {
+    .loginBox, .loginBoxSignUp {
         width: min(100%, 400px);
         padding: 1.25rem;
     }
 
-    .inputBox {
-        width: 100%;
-    }
+    .inputBox { width: 100%; }
 }
-
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        transition-duration: .01ms !important;
-    }
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; }
 }
 
 
+/* Final layout safeguards */
+.loginBox form,
+.loginBoxSignUp form {
+    width: 100%;
+    max-width: 310px;
+}
+
+.managerBox {
+    min-width: 0;
+}
+
+.managerContent,
+.addPanel,
+.menuPanel {
+    min-width: 0;
+}
+
 @media (max-width: 760px) {
-    body>section:has(.managerBox) {
+    body > section:has(.managerBox) {
         align-items: flex-start;
         min-height: 100vh;
         padding: 1rem .75rem;
@@ -1053,47 +804,11 @@ body>footer.site-footer {
     .addPanel .inputBox {
         margin: 1.25rem 0;
     }
-
-    .site-nav {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: .8rem;
-        padding: 1rem 1.25rem;
-    }
-
-    .site-nav ul {
-        margin-left: 0;
-        gap: .55rem 1rem;
-    }
-
-    .footer-inner {
-        grid-template-columns: 1fr 1fr;
-        gap: 1.4rem;
-    }
-
-    .footer-contact {
-        grid-column: 1 / -1;
-    }
-
-    body.manager-page {
-        padding: .5rem;
-    }
-
-    body.manager-page>section.manager-section {
-        padding: .5rem 0;
-    }
-
-    body.manager-page .managerBox {
-        max-height: none;
-        min-height: 0;
-    }
 }
 
-
 @media (max-height: 650px) and (min-width: 761px) {
-
-    body>section:has(.loginBox),
-    body>section:has(.loginBoxSignUp) {
+    body > section:has(.loginBox),
+    body > section:has(.loginBoxSignUp) {
         align-items: flex-start;
     }
 
@@ -1104,12 +819,173 @@ body>footer.site-footer {
 }
 
 
-@media (max-width: 480px) {
-    .footer-inner {
-        grid-template-columns: 1fr;
-    }
+/* ===== Shared site-wide polish: navigation, footer, and responsive layout ===== */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+.site-nav { flex: 0 0 auto; margin: 0 0 2.25rem; }
+.site-nav .nav-brand { color: #fff; font-family: "Amarante", Georgia, serif; font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 400; text-decoration: none; white-space: nowrap; }
+.site-nav ul { margin-left: auto; }
+.site-nav a[aria-current="page"] { color: azure; text-decoration: underline; text-underline-offset: .3rem; }
+.site-nav a:hover { color: #d9ffff; }
+.customer-greeting { color: #d9ffff; font-weight: 700; }
+.site-footer { width: 100%; max-width: none; margin: auto 0 0 !important; padding: 2.25rem max(1rem, calc((100% - 1000px)/2)) 0; background: #252525; border-top: 2px solid rgba(255,255,255,.28); color: #e8e8e8; text-align: left; }
+.footer-inner { width: min(100%, 1000px); margin: 0 auto; display: grid; grid-template-columns: 1.2fr .8fr 1.2fr; gap: 2rem; padding-bottom: 1.7rem; }
+.site-footer h2, .site-footer h3 { color: #fff; margin: 0 0 .8rem; }
+.site-footer h2 { font-size: 1.8rem; }
+.site-footer h3 { font-size: 1.2rem; }
+.site-footer p { margin: 0 0 .45rem; color: #d2d2d2; font-size: .92rem; }
+.site-footer a { color: azure; text-decoration: none; }
+.site-footer a:hover { color: #d9ffff; text-decoration: underline; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; }
+.footer-links h3 { margin-bottom: .45rem; }
+.footer-note { margin-top: .9rem !important; font-size: .78rem !important; color: #aaa !important; }
+.footer-bottom { width: min(100%, 1000px); margin: 0 auto; padding: .9rem 0 1rem; border-top: 1px solid rgba(255,255,255,.16); text-align: center; }
+.footer-bottom p { margin: 0; font-size: .82rem; }
+body > section.authSection { flex: 1 0 auto; min-height: 0; }
+body > section:has(.managerBox) { flex: 1 0 auto; min-height: 0; }
+body > header, body > main:not(.manager-main), body > section:not(.authSection) { flex-shrink: 0; }
+@media (max-width: 760px) {
+  .site-nav { flex-direction: column; align-items: flex-start; gap: .8rem; padding: 1rem 1.25rem; }
+  .site-nav ul { margin-left: 0; gap: .55rem 1rem; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  .footer-contact { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) { .footer-inner { grid-template-columns: 1fr; } .footer-contact { grid-column: auto; } }
 
-    .footer-contact {
-        grid-column: auto;
-    }
+body > footer.site-footer { width: 100%; max-width: none; margin: auto 0 0; }
+
+/* Manager menu editing controls */
+.editBtn { width:auto; min-width:54px; margin:0 .35rem 0 0; padding:.35rem .65rem; border:1px solid rgba(255,255,255,.65); border-radius:6px; background:transparent; color:#fff; cursor:pointer; }
+.editBtn:hover { background:#fff; color:#29292c; }
+
+
+/* Manager dashboard: focused full-screen layout without the public site header/footer. */
+body.manager-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    overflow-x: hidden;
+}
+body.manager-page > section.manager-section {
+    width: 100%;
+    min-height: 0;
+    flex: 1 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 0;
+    margin: 0;
+}
+body.manager-page .managerBox {
+    width: min(1100px, 96vw);
+    max-width: 1100px;
+    height: auto;
+    min-height: min(650px, calc(100vh - 3rem));
+    max-height: calc(100vh - 3rem);
+}
+body.manager-page .managerContent { min-height: 0; }
+body.manager-page .menuPanel { min-height: 0; }
+body.manager-page .deleteBtn {
+    width: auto;
+    min-width: 78px;
+    height: 36px;
+    padding: 0 .65rem;
+    gap: .35rem;
+    border-radius: 7px;
+    cursor: pointer;
+    pointer-events: auto;
+}
+body.manager-page .deleteLabel { font-size: .8rem; }
+body.manager-page .deleteBtn:focus-visible,
+body.manager-page .editBtn:focus-visible { outline: 2px solid azure; outline-offset: 3px; }
+@media (max-width: 760px) {
+    body.manager-page { padding: .5rem; }
+    body.manager-page > section.manager-section { padding: .5rem 0; }
+    body.manager-page .managerBox { max-height: none; min-height: 0; }
+}
+
+/* ----- payment popup ----- */
+.payment-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+/* the hidden attribute doesnt work with display flex so i have to do this */
+.payment-modal[hidden] {
+    display: none !important;
+}
+
+.payment-card {
+    width: 100%;
+    max-width: 440px;
+    background: #353538;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+}
+
+.payment-total {
+    text-align: center;
+    color: #e0e0e0;
+    margin-bottom: 1rem;
+}
+
+.payment-form {
+    display: grid;
+    gap: .6rem;
+}
+
+.payment-form input {
+    width: 100%;
+    min-height: 42px;
+    padding: .5rem .7rem;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    background: #fff;
+    color: #222;
+}
+
+/* red box when something is wrong */
+.payment-form input.invalid {
+    border: 2px solid red;
+}
+
+.payment-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+}
+
+.payment-error {
+    min-height: 1.4rem;
+    color: #ffb3b3;
+    font-size: .9rem;
+}
+
+.payment-actions {
+    display: grid;
+    gap: .5rem;
+}
+
+.payment-actions button {
+    margin: 0;
+}
+
+.payment-actions .secondary-action {
+    background: #555;
+    color: #fff;
 }
